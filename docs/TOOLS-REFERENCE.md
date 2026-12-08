@@ -76,7 +76,7 @@ Campaigns, ad sets or ads, with the figures of the Ads page. The first tool to r
 | `adSetId` | string | | Ads of one ad set |
 | `adAccountId` | string | | One or several ad accounts, separated by commas |
 | `limit` | int | 50 | Rows, 200 at most, ranked by spend |
-| `granularity` | string | `period` | `period`, or `day` for one entry per day of the account calendar, 92 days at most |
+| `granularity` | string | `period` | `period`, or `day` for one entry per day of the account calendar, 31 days at most |
 
 **Returns** `level`, `attributionModel`, `period`, `currency`, `total`, `rows`, `totals`, `refundBasis` and `definitions` (what each delivery, video and budget field is).
 
@@ -98,7 +98,7 @@ Campaigns, ad sets or ads, with the figures of the Ads page. The first tool to r
 
 Every amount is in currency units. A budget, state, delivery, video or reach field is absent when the platform gives none. To size a tracking loss, compare the visits of the pixel with `landingPageViews`, never with `outboundClicks`. `totals` covers every row: `spend`, `impressions`, `clicks`, `attributed`, and `allSources` with `sales` (every won sale, whatever brought it) and `costPerSale`. `allSources` is `null` when the call is narrowed to a campaign, an ad set or an ad account. An account that also sells in store or on a marketplace gets `onlineCostPerSale` and `salesByPlace` too: judge the ads on the online one.
 
-With `granularity` `day`, `days` replaces `rows` and `totals`: one entry per day, each with `date`, `total`, `spend`, `impressions`, `clicks`, `attributed`, `allSources` and its `rows` (the same row, with the figures of that day alone, `limit` rows a day). A longer period answers `range_too_long`, another value `invalid_granularity`.
+With `granularity` `day`, `days` replaces `rows` and `totals`: one entry per day, each with `date`, `total`, `spend`, `impressions`, `clicks`, `attributed`, `allSources` and its `rows` (the same row, with the figures of that day alone, `limit` rows a day). Each day counts as one call in the limit of the tool calls: a series of 31 days spends 31 of them. For the trend of the whole account, `daily` of `get_metrics` takes one call. A longer period answers `range_too_long`, another value `invalid_granularity`.
 
 ### get_campaign_performance
 
@@ -594,7 +594,7 @@ An owner or an admin of an agency, connected through OAuth with the code of thei
 
 | What | Limit |
 |---|---|
-| Tool calls | 60 calls per minute per user, with bursts up to 120 calls |
+| Tool calls | 60 calls per minute per user, with bursts up to 120 calls. A series of `get_ads_performance` day by day counts one call per day |
 | `ask_assistant` | 10 questions per 5 minutes per user |
 | Each agent | 10 questions per 5 minutes per user, 30 questions per 5 minutes for the whole account, and the daily budget of the account |
 | `trigger_sync` | 10 syncs per 5 minutes for the whole account, shared with the app |

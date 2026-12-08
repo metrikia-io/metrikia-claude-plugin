@@ -65,7 +65,7 @@ An agent reads the account through read tools only: no question makes it change 
 
 | What | Limit |
 |---|---|
-| Tool calls | 60 calls per minute per user, with bursts up to 120 calls |
+| Tool calls | 60 calls per minute per user, with bursts up to 120 calls. A series of ad figures day by day counts one call per day |
 | `ask_assistant` | 10 questions per 5 minutes per user |
 | Each agent | 10 questions per 5 minutes per user, 30 questions per 5 minutes for the whole account, and the daily budget of the account |
 | `trigger_sync` | 10 syncs per 5 minutes for the whole account, shared with the app |

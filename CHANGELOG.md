@@ -10,7 +10,7 @@ The tools are those of the Metrikia MCP server 2.0.0, which this version needs.
 ### Added
 - Whether the tracking works, in one read: the verdict for the pixel and each ad platform, the ads that spend while their sales cannot reach them with the fix of each, and how the clicks of each platform reach their ad. `trust-check` reads it when no agent is open, with the last event of the pixel, the store and the CRM.
 - The URL parameters to set on the ads of a platform, and your tracked links with their clicks, leads, deals and revenue. A new tracked link is written only after your yes, like every write.
-- Day by day figures over 92 days at most: the dashboard draws its trend from one point a day.
+- Day by day figures: 92 days at most for the account, 31 for the ads, where each day counts as one call of your limit. The dashboard draws its trend from the account figures, one point a day, in one call.
 - The wear Metrikia reads on each active ad: `creative-analysis` shows it when no agent is open.
 - The purchase journeys an ad took part in, next to the journey of one lead: `attribution-deep-dive` reads them on request.
 - The ids of each ad on its platform, its thumbnail, its reach and its new customers, and the campaign or ad set each anomaly is about, are in the tools reference.

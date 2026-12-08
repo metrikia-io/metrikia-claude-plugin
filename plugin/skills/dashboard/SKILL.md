@@ -17,7 +17,7 @@ Three rules hold even without that page: every call on a period carries the same
 2. `get_metrics` for the period, with `granularity: "day"`: `daily` holds one point a day, the trend of the page. It gives the period before as well. With `onlineMer` or `salesByPlace`, the online figures lead and the total stands beside them.
 3. `compare_performance` with `comparisonType: "previous_period"`: cost per sale in `allSources`.
 4. `get_ads_performance` with `level: "campaigns"`, then with `level: "ads"`. Rows come by spend: keep those that carry it.
-5. A longer trend, when it helps to decide: `get_metrics` with `granularity: "day"` from an earlier first day, 92 days at most.
+5. A longer trend, when it helps to decide: `get_metrics` with `granularity: "day"` from an earlier first day, 92 days at most, in one call. Ask `get_ads_performance` for days only for a trend by campaign or ad, 31 days at most: each day counts as one call of the limit.
 
 Look at `attributedByChannel` of both periods before any cause: a source that is not an ad (email, cart reminder, referral) and that moved is a line of `reliability`, and it goes into the question to the agent.
 
