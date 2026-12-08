@@ -10,7 +10,8 @@ When you connect, your client opens a Metrikia page in your browser: from `/mcp`
 
 - The access token is opaque: it carries no data, and the server can end it at any time.
 - A session is bound to one person and one account. Each member of a team signs in on their own.
-- To stop: clear the sign-in of the Metrikia server in your client (`/mcp` in Claude Code, **Customize**, **Connectors** on claude.ai), or remove the plugin.
+- To stop: remove the access in Metrikia, **Settings**, **Connected AIs and apps**: the client loses it at once. You can also clear the sign-in of the Metrikia server in your client (`/mcp` in Claude Code, **Customize**, **Connectors** on claude.ai), or remove the plugin.
+- An owner or an admin of the account sees, on the same screen, the AIs and apps the other members connected, and can remove their access.
 
 ## Permissions
 
@@ -83,8 +84,8 @@ When an agent or the Metrikia Assistant is temporarily unavailable, its tool say
 
 ## If something goes wrong
 
-1. Clear the sign-in of the Metrikia server in the client, then remove the plugin.
-2. Write to support@metrikia.io with the dates you suspect.
+1. Remove the access in Metrikia (**Settings**, **Connected AIs and apps**), clear the sign-in of the Metrikia server in the client, then remove the plugin.
+2. Write to security@metrikia.io with the dates you suspect.
 3. Sign in again once it is settled.
 
 ## Checklist
@@ -92,4 +93,5 @@ When an agent or the Metrikia Assistant is temporarily unavailable, its tool say
 - [ ] Authorize the write permission only if you need it
 - [ ] Each member signs in on their own
 - [ ] Clear the sign-in on a computer that changes hands
+- [ ] Remove, in **Connected AIs and apps**, an access you no longer use
 - [ ] Keep contact details out of notes and campaign names
