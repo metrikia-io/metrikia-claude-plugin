@@ -1,3 +1,8 @@
+# The page of the dashboard
+
+The page, between the two fences below. Take everything between them, unchanged, and put the data in place of `__METRIKIA_DATA__` as `SKILL.md` says.
+
+```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -866,3 +871,4 @@ footer .ok{color:var(--dim2)}
 </script>
 </body>
 </html>
+```

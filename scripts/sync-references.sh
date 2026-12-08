@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # =============================================================================
-# sync-references.sh: copy the shared pages of references/ into every skill
+# sync-references.sh: copy the shared pages of plugin/references/ into every
+# skill of plugin/skills/
 #
 # Usage:
 #   ./scripts/sync-references.sh           write the copies
@@ -12,7 +13,7 @@
 # =============================================================================
 set -euo pipefail
 
-cd "$(dirname "${BASH_SOURCE[0]}")/.."
+cd "$(dirname "${BASH_SOURCE[0]}")/../plugin"
 
 MODE="${1:-}"
 

@@ -6,7 +6,7 @@
 # Example: ./scripts/bump-version.sh 1.1.0
 #
 # Updates:
-#   - .claude-plugin/plugin.json
+#   - plugin/.claude-plugin/plugin.json
 #   - .claude-plugin/marketplace.json
 #   - .cursor-plugin/plugin.json
 #   - CHANGELOG.md header
@@ -29,7 +29,7 @@ if ! [[ "$NEW_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
     exit 1
 fi
 
-CURRENT_VERSION=$(python3 -c "import json; print(json.load(open('${ROOT_DIR}/.claude-plugin/plugin.json'))['version'])")
+CURRENT_VERSION=$(python3 -c "import json; print(json.load(open('${ROOT_DIR}/plugin/.claude-plugin/plugin.json'))['version'])")
 
 if [[ -z "$CURRENT_VERSION" ]]; then
     echo "Error: Could not read current version from plugin.json"
@@ -63,10 +63,10 @@ bump_file() {
     fi
 }
 
-bump_file "${ROOT_DIR}/.claude-plugin/plugin.json" \
+bump_file "${ROOT_DIR}/plugin/.claude-plugin/plugin.json" \
     "\"version\": \"${CURRENT_VERSION}\"" \
     "\"version\": \"${NEW_VERSION}\"" \
-    ".claude-plugin/plugin.json"
+    "plugin/.claude-plugin/plugin.json"
 
 bump_file "${ROOT_DIR}/.claude-plugin/marketplace.json" \
     "\"version\": \"${CURRENT_VERSION}\"" \

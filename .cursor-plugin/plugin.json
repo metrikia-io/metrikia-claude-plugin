@@ -1,7 +1,7 @@
 {
   "name": "metrikia",
   "description": "Read your Metrikia account from Cursor: ads, real sales, leads and attribution. Skills that ask the Metrikia agents open to your account, then leave the decision to you. For media buyers, agencies and brands.",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "author": {
     "name": "Metrikia",
     "email": "support@metrikia.io"
@@ -10,9 +10,8 @@
   "repository": "https://github.com/metrikia-io/metrikia-claude-plugin",
   "license": "MIT",
   "keywords": ["ads", "media-buying", "roi", "attribution", "mcp", "metrikia", "performance-marketing"],
-  "skills": "./skills/",
-  "agents": "./agents/",
-  "hooks": "./hooks/hooks.json",
+  "skills": "./plugin/skills/",
+  "agents": "./plugin/agents/",
   "mcpServers": {
     "metrikia": {
       "type": "http",

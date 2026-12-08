@@ -28,7 +28,7 @@ One JSON file. A block with no data is left out: the page leaves out its section
 
 `label`, `value`, `previous`, `format` (`money`, `number`, `ratio`, `percent`), `better` (`up`, `down`, `none`), `source`, `field`, and `hero: true` on one of them.
 
-`key` names the figures the build cross-checks: `sales`, `spend`, `mer`, `salesCount`, `costPerSale`, `onlineSales`, `onlineMer`, `onlineCount`, `onlineCostPerSale`, `leads`, `costPerLead`. The spend is `better: "none"`.
+`key` names the figures to cross-check before the build: `sales`, `spend`, `mer`, `salesCount`, `costPerSale`, `onlineSales`, `onlineMer`, `onlineCount`, `onlineCostPerSale`, `leads`, `costPerLead`. The spend is `better: "none"`.
 
 A figure whose value before nobody gave, but whose change a tool gave in percent, carries it in `change`.
 
@@ -43,7 +43,16 @@ A figure whose value before nobody gave, but whose change a tool gave in percent
 | `start` | `unlocksDaily`: the budget that can be spent once it runs, its own or the one of its campaign. Otherwise `moneyUnknown`: the reason |
 | `make`, `fix` | None |
 
-`raise` and `start` need `stopWhen`. The build works out what each line adds to the spend of a day: never type it.
+`raise` and `start` need `stopWhen`. Work out what each line adds to the spend of a day, from its budgets only, and write it in `dailyChange` as `min` and `max`:
+
+| `kind` | `dailyChange` |
+|---|---|
+| `raise`, `lower` | `min` and `max` both `toDaily` minus `fromDaily` |
+| `pause` | `min` and `max` both minus `fromDaily`, or both 0 with `insideBudget: true` |
+| `start` | `min` 0 and `max` `unlocksDaily`. With `moneyUnknown`: `null` |
+| `make`, `fix` | `min` and `max` both 0 |
+
+`planTotal.daily` more than 0.5 away from the sum of the `min` or of the `max` of the lines, or a line with a `null`: write `planMismatch` with `announced` (`planTotal.daily`), `by` (`planTotal.by`), `min` and `max` (the two sums).
 
 ## campaigns and creatives
 
@@ -57,4 +66,4 @@ A campaign may have `note`. An ad may have `short` (a name that fits a card), `f
 
 One row per client of an agency, all on the same period: `name` (as `list_clients` gives it), `currency` (its ISO code: every amount of the row is in it), `kpis` (as above, with the same keys, each with its source), `syncedAt` (the oldest last sync of its sources, from `get_sync_status`, `null` when one was never read), `level` (`ok`, `watch`, `broken`), `reason` (why, with its figure) and `source` (where the level was read).
 
-The build adds up the clients of each currency that two clients or more share: spend, sales, sales counted, and their MER and cost per sale. Never type a total, never add two currencies. A page with clients moves no money: its actions are `fix` or `make`, and a budget move goes on the page of its client.
+Work out `clientTotals`: one entry per currency that two clients or more share, with `currency`, `clients` (how many), and `value` and `previous` when every client of that currency has the figure: `spend`, `sales`, `salesCount` (the sums, rounded to the cent), `mer` (sales over spend, `null` without spend) and `costPerSale` (spend over sales counted, `null` without a sale). Never type a total from an agent, never add two currencies. A page with clients moves no money: its actions are `fix` or `make`, and a budget move goes on the page of its client.
