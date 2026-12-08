@@ -14,7 +14,7 @@ One JSON file. A block with no data is left out: the page leaves out its section
 | `kpis` | Below |
 | `actions` | Below |
 | `planTotal` | `daily` (the change of spend a day the agent announced) and `by` |
-| `trend` | Series: `label`, `hint`, `format`, `source`, `field`, `points` (`label`, `value`), three points at least |
+| `trend` | Series: `label`, `hint`, `format`, `source`, `field`, `points` (`label`, `value`), three points at least. From `daily` of `get_metrics`: one point a day, a day whose value is `null` left out |
 | `campaigns`, `creatives` | Rows, below |
 | `clients` | The clients of an agency, one row each, below. A page with clients moves no money |
 | `platforms` | `name`, `platform`, `claimed`, `credited`, `claimedField`, `creditedField`, `source` |

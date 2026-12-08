@@ -44,7 +44,7 @@ What you tell the skill changes the answer: a stock-out, a promotion, a price, a
 
 **Asks:** the media buyer for the decisions, the creative strategist for the ads, both on the period of the page.
 
-**Reads:** the sync dates, the sales, spend and MER of the two periods, the cost per sale, the campaigns and the ads.
+**Reads:** the sync dates, the sales, spend and MER of the two periods with one point a day, the cost per sale, the campaigns and the ads.
 
 **You get:** one page in three views. Growth: what is true, the decisions with the spend each one can add, what moved, where the money goes. Creative: the ads that sell, the ones that wear out, the next ones written out. Proof: every figure with the reading it comes from. Claude fills it from a fixed page that loads nothing from the network. It checks each figure against its reading before the build, and the page says that no program cross-checked it.
 
@@ -78,7 +78,7 @@ What you tell the skill changes the answer: a stock-out, a promotion, a price, a
 
 **Asks:** the creative strategist. It reads the figures, formats and texts of the ads and never watches a video: describe the first seconds, paste a few customer reviews, and the answer gets sharper.
 
-**Reads:** the ads with their spend, their credited sales and their clicks.
+**Reads:** the ads with their spend, their credited sales and their clicks. Without an agent, also the wear Metrikia reads on each active ad.
 
 **You get:** what to understand, the ads that count, then the next ads with hook and text ready to copy. Scripts and full briefs on request.
 
@@ -112,7 +112,7 @@ What you tell the skill changes the answer: a stock-out, a promotion, a price, a
 
 **Asks:** the data scientist.
 
-**Reads:** the sync dates and the parts of the sales figure. Without an agent, also the credited sales next to all the sales, and how the Tag Manager container of the site loads the pixel.
+**Reads:** the sync dates, the last event of the pixel, the store and the CRM, and the parts of the sales figure. Without an agent, also the credited sales next to all the sales, how the Tag Manager container of the site loads the pixel, the verdict of the tracking and the ads whose sales cannot reach them.
 
 **You get:** yes, with care or no, then what is reliable, what is not, the first thing to fix and who does it.
 

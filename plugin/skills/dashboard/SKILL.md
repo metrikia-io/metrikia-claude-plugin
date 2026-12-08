@@ -14,10 +14,10 @@ Three rules hold even without that page: every call on a period carries the same
 ## Read
 
 1. `get_sync_status`: a late source is a line of `reliability`.
-2. `get_metrics` for the period. It gives the period before as well. With `onlineMer` or `salesByPlace`, the online figures lead and the total stands beside them.
-3. `compare_performance` with `comparisonType: "previous_period"`: cost per sale in `allSources`. The amounts of `current` are in cents, those of `allSources` and `attributed` are not.
+2. `get_metrics` for the period, with `granularity: "day"`: `daily` holds one point a day, the trend of the page. It gives the period before as well. With `onlineMer` or `salesByPlace`, the online figures lead and the total stands beside them.
+3. `compare_performance` with `comparisonType: "previous_period"`: cost per sale in `allSources`.
 4. `get_ads_performance` with `level: "campaigns"`, then with `level: "ads"`. Rows come by spend: keep those that carry it.
-5. The trend, when it helps to decide: `get_metrics` on earlier weeks, one call for two weeks (each call returns the week before).
+5. A longer trend, when it helps to decide: `get_metrics` with `granularity: "day"` from an earlier first day, 92 days at most.
 
 Look at `attributedByChannel` of both periods before any cause: a source that is not an ad (email, cart reminder, referral) and that moved is a line of `reliability`, and it goes into the question to the agent.
 
@@ -41,8 +41,8 @@ An agency wants one page for its clients: read them as the agency-portfolio skil
 
 ## Build
 
-1. Write the data as `assets/data-format.md` gives it. Copy each figure from the result of its tool, in currency units: some come in cents. Work out the fields that page says to work out, never type them from an agent.
-2. Check before you build: each figure against the result of its tool, each division against its two figures, and the plan an agent announced against the sum of its lines. Two figures of the tools that disagree: leave both out, say it. Never change a figure to make it agree.
+1. Write the data as `assets/data-format.md` gives it. Copy each figure from the result of its tool as it stands: every amount comes in currency units. Work out the fields that page says to work out, never type them from an agent.
+2. Check before you build: each figure against the result of its tool, each division against its two figures, and the plan an agent announced against the sum of its lines. Two figures of the tools that disagree: leave both out, say it. A spend of `compare_performance` that reads 100 times the one of `get_metrics` over the same days comes from a Metrikia server older than 2.0.0: build no page, and say it. Never change a figure to make it agree.
 3. The plan of an agent does not add up: ask the agent again with the `conversationId`. Still different: write `planMismatch` as `assets/data-format.md` says, the page shows both, and your message says it first.
 4. Take the page from `assets/dashboard-page.md`: everything between its two fences, unchanged. Put the data, as JSON, in place of `__METRIKIA_DATA__`, write each `<` of a text as `\u003c`, and change nothing else. Write the page where the user keeps private documents, outside any repository.
 5. The page says that its cross-checks did not run, since no program checked it. Say it too.

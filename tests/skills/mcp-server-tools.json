@@ -1,7 +1,7 @@
 {
   "about": "The tools the Metrikia MCP server lists, with their arguments, read from the code of the server release below. Rebuild it from the server code when the server changes, never by hand.",
-  "server": "1.12.0",
-  "readOn": "2026-11-29",
+  "server": "2.0.0",
+  "readOn": "2026-12-08",
   "clientArgument": {
     "name": "tenant",
     "on": "every tool but list_clients",
@@ -94,6 +94,21 @@
       ]
     },
     {
+      "name": "create_tracked_link",
+      "family": "Write",
+      "scope": "write",
+      "listed": "every account",
+      "arguments": [
+        "destinationUrl",
+        "utmSource",
+        "utmMedium",
+        "utmCampaign",
+        "utmContent",
+        "label",
+        "isPublic"
+      ]
+    },
+    {
       "name": "declare_competitor",
       "family": "Write",
       "scope": "write",
@@ -118,7 +133,8 @@
         "campaignId",
         "adSetId",
         "adAccountId",
-        "limit"
+        "limit",
+        "granularity"
       ]
     },
     {
@@ -148,7 +164,11 @@
       "scope": "read",
       "listed": "every account",
       "arguments": [
-        "leadId"
+        "leadId",
+        "adId",
+        "startDate",
+        "endDate",
+        "limit"
       ]
     },
     {
@@ -217,7 +237,8 @@
         "endDate",
         "campaignId",
         "adAccountId",
-        "attributionModel"
+        "attributionModel",
+        "includeFatigue"
       ]
     },
     {
@@ -248,7 +269,8 @@
         "startDate",
         "endDate",
         "attributionModel",
-        "comparison"
+        "comparison",
+        "granularity"
       ]
     },
     {
@@ -316,6 +338,25 @@
       "arguments": []
     },
     {
+      "name": "get_tracking_health",
+      "family": "Data and tracking",
+      "scope": "read",
+      "listed": "every account",
+      "arguments": [
+        "startDate",
+        "endDate"
+      ]
+    },
+    {
+      "name": "get_utm_template",
+      "family": "Data and tracking",
+      "scope": "read",
+      "listed": "every account",
+      "arguments": [
+        "platform"
+      ]
+    },
+    {
       "name": "list_campaigns",
       "family": "Ads",
       "scope": "read",
@@ -357,6 +398,15 @@
         "status",
         "startDate",
         "endDate"
+      ]
+    },
+    {
+      "name": "list_tracked_links",
+      "family": "Tracked links",
+      "scope": "read",
+      "listed": "every account",
+      "arguments": [
+        "includeArchived"
       ]
     },
     {
