@@ -46,7 +46,7 @@ What you tell the skill changes the answer: a stock-out, a promotion, a price, a
 
 **Reads:** the sync dates, the sales, spend and MER of the two periods, the cost per sale, the campaigns and the ads.
 
-**You get:** one page in three views. Growth: what is true, the decisions with the spend each one can add, what moved, where the money goes. Creative: the ads that sell, the ones that wear out, the next ones written out. Proof: every figure with the reading it comes from. A short script builds it: it refuses a figure with no source or that does not add up with the ones beside it, and loads nothing from the network.
+**You get:** one page in three views. Growth: what is true, the decisions with the spend each one can add, what moved, where the money goes. Creative: the ads that sell, the ones that wear out, the next ones written out. Proof: every figure with the reading it comes from. Claude fills it from a fixed page that loads nothing from the network. It checks each figure against its reading before the build, and the page says that no program cross-checked it.
 
 **Then:** keep or refuse lines on the page, copy your decisions and paste them in the chat.
 

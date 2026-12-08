@@ -41,12 +41,11 @@ An agency wants one page for its clients: read them as the agency-portfolio skil
 
 ## Build
 
-1. Write the data file as `assets/data-format.md` gives it. Copy each figure from the result of its tool, in currency units: some come in cents.
-2. Run `python3 scripts/build_dashboard.py data.json metrikia-dashboard.html`, from the folder of this skill. Write both files where the user keeps private documents, outside any repository.
-3. A refused figure: read the result of the tool again and correct the copy. Never change a figure to make it pass, never remove the check. Two figures of the tools that disagree: leave both out, say it.
-4. A `WARNING` on the plan: the total an agent announced is not the one of its lines. Ask the agent again with the `conversationId`. Still different: the page shows both, and your message says it first.
-
-No way to run a script: put the data in place of `__METRIKIA_DATA__` in `assets/dashboard.html`, write each `<` of a text as `\u003c`, and change nothing else. The page then says that its figures were not checked. Say it too.
+1. Write the data as `assets/data-format.md` gives it. Copy each figure from the result of its tool, in currency units: some come in cents. Work out the fields that page says to work out, never type them from an agent.
+2. Check before you build: each figure against the result of its tool, each division against its two figures, and the plan an agent announced against the sum of its lines. Two figures of the tools that disagree: leave both out, say it. Never change a figure to make it agree.
+3. The plan of an agent does not add up: ask the agent again with the `conversationId`. Still different: write `planMismatch` as `assets/data-format.md` says, the page shows both, and your message says it first.
+4. Take the page from `assets/dashboard-page.md`: everything between its two fences, unchanged. Put the data, as JSON, in place of `__METRIKIA_DATA__`, write each `<` of a text as `\u003c`, and change nothing else. Write the page where the user keeps private documents, outside any repository.
+5. The page says that its cross-checks did not run, since no program checked it. Say it too.
 
 Never write another page, style or chart by hand. Nothing in the data comes from outside the account.
 

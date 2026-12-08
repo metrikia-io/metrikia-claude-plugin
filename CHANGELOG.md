@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.5.0] - 2026-12-08
+
+Ready for the directory of Claude. The tools are those of the Metrikia MCP server 1.12.0.
+
+### Changed
+- The plugin lives in `plugin/`, which holds only Markdown, JSON and its icon: what the directory of Claude installs. The marketplace and the Cursor manifest point into it, and the install command does not change.
+- The dashboard page is the HTML inside a fence of `dashboard-page.md`. Claude puts the data in it and works out the daily change of each action, the totals of the clients of each currency and the gap with the plan an agent announced, by the rules of `data-format.md`. The page says that no program cross-checked it.
+- The repository README is for the people who work on it. The page of the plugin is `plugin/README.md`.
+
+### Added
+- `plugin/.claude-plugin/icon.png`, the icon of the listing (512 px).
+- The skills tests refuse a plugin folder the directory would refuse: a hook, a script, a file other than Markdown, JSON or a PNG, a manifest folder with more than the manifest and the icon, more than 500 KiB of text, a dashboard page outside its fence, and a page that asks to run a script.
+
+### Removed
+- The session hook: the context printed at session start and the reachability check. The directory refuses every hook from an organization that is not Verified, and the skills say when to use them.
+- The build script of the dashboard and its tests, refused by the directory for the same reason.
+- `.claude-plugin/ignore`, which no client reads.
+
 ## [2.4.0] - 2026-11-29
 
 ### Added

@@ -15,7 +15,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SKILLS = sorted(path.parent for path in ROOT.glob("skills/*/SKILL.md"))
+PLUGIN = ROOT / "plugin"
+SKILLS = sorted(path.parent for path in PLUGIN.glob("skills/*/SKILL.md"))
 AGENCY_SKILLS = ("agency-portfolio", "agency-client-report")
 
 SERVER = json.loads((Path(__file__).with_name("mcp-server-tools.json")).read_text(encoding="utf-8"))
@@ -36,24 +37,19 @@ GUIDE_FR = "https://metrikia.io/guides/mode-agence-suivre-comptes-clients"
 
 PAGES = sorted(
     {
-        *ROOT.glob("skills/**/*.md"),
-        *ROOT.glob("references/*.md"),
-        *ROOT.glob("agents/*.md"),
+        *PLUGIN.glob("skills/**/*.md"),
+        *PLUGIN.glob("references/*.md"),
+        *PLUGIN.glob("agents/*.md"),
         *ROOT.glob("docs/**/*.md"),
-        ROOT / "hooks" / "session-context.md",
-        ROOT / "README.md",
+        PLUGIN / "README.md",
     }
 )
-TEXTS = PAGES + [ROOT / "CHANGELOG.md"]
+TEXTS = PAGES + [ROOT / "README.md", ROOT / "CHANGELOG.md"]
 CODE = [
-    ROOT / "skills" / "dashboard" / "assets" / "dashboard.html",
-    ROOT / "skills" / "dashboard" / "scripts" / "build_dashboard.py",
-    ROOT / "hooks" / "health-check.sh",
-    ROOT / "hooks" / "hooks.json",
-    ROOT / ".claude-plugin" / "plugin.json",
+    PLUGIN / ".claude-plugin" / "plugin.json",
+    PLUGIN / ".mcp.json",
     ROOT / ".claude-plugin" / "marketplace.json",
     ROOT / ".cursor-plugin" / "plugin.json",
-    ROOT / ".mcp.json",
     ROOT / "tests" / "skills" / "mcp-server-tools.json",
 ]
 TESTS = sorted(ROOT.glob("tests/**/*.py"))
@@ -84,7 +80,7 @@ def backticked(text: str) -> list[str]:
 
 
 def agency_skill(name: str) -> str:
-    return read(ROOT / "skills" / name / "SKILL.md")
+    return read(PLUGIN / "skills" / name / "SKILL.md")
 
 
 def line_with(path: Path, marker: str) -> str:
@@ -187,8 +183,7 @@ class InventoryTest(unittest.TestCase):
 
     def test_the_pages_count_the_tools_every_account_gets(self) -> None:
         counts = {
-            "README.md": f"{len(EVERY_ACCOUNT)} tools come with every account: {len(EVERY_ACCOUNT - WRITE_TOOLS)} to read and ask, {len(WRITE_TOOLS)} to write.",
-            "hooks/session-context.md": f"{len(EVERY_ACCOUNT)} tools come with every account.",
+            "plugin/README.md": f"{len(EVERY_ACCOUNT)} tools come with every account: {len(EVERY_ACCOUNT - WRITE_TOOLS)} to read and ask, {len(WRITE_TOOLS)} to write.",
             "docs/TOOLS-REFERENCE.md": f"{len(EVERY_ACCOUNT)} tools come with every account: {len(READ_TOOLS)} read tools, `ask_assistant` and {len(WRITE_TOOLS)} write tools.",
         }
         for page, sentence in counts.items():
@@ -199,11 +194,9 @@ class InventoryTest(unittest.TestCase):
         self.assertIn(f"Metrikia MCP server {SERVER['server']} lists", read(REFERENCE))
         self.assertIn(f"Metrikia MCP server {SERVER['server']}", read(ROOT / "CHANGELOG.md").split("\n## [")[1])
 
-    def test_every_tool_of_the_server_is_named_in_the_readme_and_the_session_context(self) -> None:
-        for page in ("README.md", "hooks/session-context.md"):
-            named = set(backticked(read(ROOT / page)))
-            with self.subTest(page):
-                self.assertEqual(set(), set(TOOLS) - named)
+    def test_every_tool_of_the_server_is_named_in_the_readme(self) -> None:
+        named = set(backticked(read(PLUGIN / "README.md")))
+        self.assertEqual(set(), set(TOOLS) - named)
 
     def test_the_reference_sorts_every_tool_in_its_family(self) -> None:
         families = {tool["family"] for tool in TOOLS.values()}
@@ -224,9 +217,8 @@ class InventoryTest(unittest.TestCase):
     def test_the_write_tools_are_the_ones_that_need_the_write_permission(self) -> None:
         lines = {
             "docs/SECURITY.md": "| `mcp:write` |",
-            "references/working-method.md": "The same yes comes before any tool that writes in Metrikia",
-            "README.md": "**Write:**",
-            "hooks/session-context.md": "**Write:**",
+            "plugin/references/working-method.md": "The same yes comes before any tool that writes in Metrikia",
+            "plugin/README.md": "**Write:**",
             "docs/TOOLS-REFERENCE.md": "| Write |",
         }
         for page, marker in lines.items():
@@ -237,13 +229,13 @@ class InventoryTest(unittest.TestCase):
 class LeadsTest(unittest.TestCase):
     def test_the_lead_pages_count_a_period_in_one_call_with_the_dates_list_leads_takes(self) -> None:
         self.assertTrue({"startDate", "endDate"} <= set(TOOLS["list_leads"]["arguments"]))
-        funnel = read(ROOT / "skills" / "lead-pipeline" / "funnel.md")
+        funnel = read(PLUGIN / "skills" / "lead-pipeline" / "funnel.md")
         for needed in ("`list_leads` with `startDate` and `endDate`", "`countByStatus`", "`invalid_status`"):
             with self.subTest(needed):
                 self.assertIn(needed, funnel)
         for skill in ("lead-pipeline", "next-actions"):
             with self.subTest(skill):
-                self.assertIn("`countByStatus`", read(ROOT / "skills" / skill / "SKILL.md"))
+                self.assertIn("`countByStatus`", read(PLUGIN / "skills" / skill / "SKILL.md"))
 
 
 class WordingTest(unittest.TestCase):
@@ -263,7 +255,7 @@ class WordingTest(unittest.TestCase):
                 self.assertIsNone(PERSONAS.search(read(path)))
 
     def test_a_skill_holds_no_text_a_client_would_replace(self) -> None:
-        for page in ROOT.glob("skills/**/*.md"):
+        for page in PLUGIN.glob("skills/**/*.md"):
             with self.subTest(name_of(page)):
                 self.assertNotRegex(read(page), r"\$\d|\$ARGUMENTS|\$\{|user_config")
 
@@ -278,7 +270,7 @@ class AgencyTest(unittest.TestCase):
                 self.assertIn("nothing is kept", text)
 
     def test_a_connection_without_agency_access_gets_the_guide_in_both_languages(self) -> None:
-        for path in [ROOT / "skills" / name / "SKILL.md" for name in AGENCY_SKILLS] + [ROOT / "references" / "errors.md"]:
+        for path in [PLUGIN / "skills" / name / "SKILL.md" for name in AGENCY_SKILLS] + [PLUGIN / "references" / "errors.md"]:
             text = read(path)
             with self.subTest(name_of(path)):
                 self.assertIn(GUIDE_EN, text)
@@ -305,8 +297,7 @@ class AgencyTest(unittest.TestCase):
 
 
 LISTINGS = {
-    "README.md": "`/metrikia:{}`",
-    "hooks/session-context.md": "`/metrikia:{}`",
+    "plugin/README.md": "`/metrikia:{}`",
     "docs/SKILLS-GUIDE.md": "## /metrikia:{}",
 }
 
@@ -321,11 +312,81 @@ class ListingTest(unittest.TestCase):
 
 class VersionTest(unittest.TestCase):
     def test_the_manifests_share_one_version_and_the_changelog_opens_on_it(self) -> None:
-        claude = json.loads(read(ROOT / ".claude-plugin" / "plugin.json"))["version"]
+        claude = json.loads(read(PLUGIN / ".claude-plugin" / "plugin.json"))["version"]
         marketplace = json.loads(read(ROOT / ".claude-plugin" / "marketplace.json"))["plugins"][0]["version"]
         cursor = json.loads(read(ROOT / ".cursor-plugin" / "plugin.json"))["version"]
         latest = re.search(r"^## \[(\d+\.\d+\.\d+)\]", read(ROOT / "CHANGELOG.md"), re.MULTILINE).group(1)
         self.assertEqual({claude}, {marketplace, cursor, latest})
+
+
+DIRECTORY_SUFFIXES = {".md", ".json", ".png"}
+DIRECTORY_TEXT_BUDGET = 500 * 1024
+DASHBOARD_PAGE = PLUGIN / "skills" / "dashboard" / "assets" / "dashboard-page.md"
+
+
+def plugin_files() -> list[Path]:
+    return sorted(path for path in PLUGIN.rglob("*") if path.is_file())
+
+
+def png_size(path: Path) -> tuple[int, int]:
+    header = path.read_bytes()[:24]
+    if header[:8] != b"\x89PNG\r\n\x1a\n":
+        raise AssertionError(f"{name_of(path)} is not a PNG")
+    return int.from_bytes(header[16:20], "big"), int.from_bytes(header[20:24], "big")
+
+
+class DirectoryTest(unittest.TestCase):
+    def test_the_plugin_folder_holds_only_text_json_and_images(self) -> None:
+        for path in plugin_files():
+            with self.subTest(name_of(path)):
+                self.assertTrue(path.suffix in DIRECTORY_SUFFIXES or path.name == "LICENSE")
+                self.assertFalse(path.read_bytes().startswith(b"#!"))
+                self.assertFalse(path.is_symlink())
+
+    def test_the_plugin_runs_no_hook(self) -> None:
+        self.assertFalse((PLUGIN / "hooks").exists())
+        self.assertNotIn("hooks", json.loads(read(PLUGIN / ".claude-plugin" / "plugin.json")))
+
+    def test_its_manifest_folder_holds_the_manifest_and_the_icon_only(self) -> None:
+        held = {path.name for path in (PLUGIN / ".claude-plugin").iterdir()}
+        self.assertEqual({"plugin.json", "icon.png"}, held)
+
+    def test_the_icon_is_a_square_png_the_directory_takes(self) -> None:
+        width, height = png_size(PLUGIN / ".claude-plugin" / "icon.png")
+        self.assertEqual(width, height)
+        self.assertTrue(512 <= width <= 2048)
+
+    def test_its_files_other_than_images_stay_within_the_budget(self) -> None:
+        total = sum(path.stat().st_size for path in plugin_files() if path.suffix != ".png")
+        self.assertLessEqual(total, DIRECTORY_TEXT_BUDGET)
+
+    def test_the_dashboard_page_is_code_inside_one_fence(self) -> None:
+        text = read(DASHBOARD_PAGE)
+        before, fence, rest = text.partition("```html\n")
+        page, closing, after = rest.partition("\n```\n")
+        self.assertTrue(fence and closing)
+        self.assertNotIn("<", before)
+        self.assertEqual("", after.strip())
+        self.assertEqual(1, page.count("__METRIKIA_DATA__"))
+
+    def test_no_page_of_the_plugin_asks_to_run_a_script(self) -> None:
+        for page in PLUGIN.rglob("*.md"):
+            if page == DASHBOARD_PAGE:
+                continue
+            with self.subTest(name_of(page)):
+                self.assertNotRegex(read(page), r"\b(python3?|bash|sh|node) [\w./-]+\.(py|sh|js|mjs)\b")
+
+    def test_the_plugin_carries_the_license_of_the_repository(self) -> None:
+        self.assertEqual(read(ROOT / "LICENSE"), read(PLUGIN / "LICENSE"))
+
+    def test_the_marketplace_and_cursor_point_into_the_plugin_folder(self) -> None:
+        marketplace = json.loads(read(ROOT / ".claude-plugin" / "marketplace.json"))
+        self.assertEqual("./plugin", marketplace["plugins"][0]["source"])
+        cursor = json.loads(read(ROOT / ".cursor-plugin" / "plugin.json"))
+        self.assertNotIn("hooks", cursor)
+        for key in ("skills", "agents"):
+            with self.subTest(key):
+                self.assertTrue((ROOT / cursor[key]).is_dir())
 
 
 class ReferencesTest(unittest.TestCase):
