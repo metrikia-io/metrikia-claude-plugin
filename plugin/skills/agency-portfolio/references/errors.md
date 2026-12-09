@@ -17,7 +17,7 @@ Say what happened in plain words, go on with what is left, and end with what is 
 | `invalid_id` or `not_found` | The id comes from `list_campaigns`, or from a row of `get_ads_performance` with `linked` true. An id of the ad platform is not accepted |
 | `invalid_date_range` | Write the dates as `YYYY-MM-DD`, the first one not after the second |
 | `invalid_status`, `invalid_level`, `invalid_comparison` or another `invalid_` error with `acceptedValues` | Use one of the accepted values the answer gives, never an approximation |
-| `invalid_argument`, `invalid_period` | The message says what is accepted |
+| `invalid_argument`, `invalid_arguments`, `invalid_period`, `range_too_long` | The message says what is accepted. A series day by day reads 92 days at most in `get_metrics`, 31 in `get_ads_performance` |
 | `available` false, with a `reason` | The source the tool reads is not connected or not read yet: say it, and never write 0 |
 | A write tool fails | The connection may not hold the write permission: the user connects again and accepts it |
 | An empty list | Check the dates, then `get_sync_status`. An empty result is not a zero |

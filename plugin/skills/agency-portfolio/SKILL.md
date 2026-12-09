@@ -39,7 +39,7 @@ For each client, with `tenant`:
 1. `get_sync_status`: the oldest `lastSyncAt` of its sources. `null` is a source never read.
 2. `get_metrics` on the period: `sales`, `spend`, `mer`, `currency`, and the `previousPeriod` it returns. With `onlineMer` or `salesByPlace`, the online figures lead and the total stands beside them.
 3. `get_metrics` on the dates of `previousPeriod`: the same figures, before.
-4. `compare_performance` on the period, with `comparisonType: "previous_period"`: in `allSources`, the sales counted and the cost per sale of both periods, `onlineCostPerSale` when it is there. In `current`, the leads the platforms count and their `cpl`, in cents: divide it by 100. `changes.leadsChange` and `changes.cplChange` are in percent.
+4. `compare_performance` on the period, with `comparisonType: "previous_period"`: in `allSources`, the sales counted and the cost per sale of both periods, `onlineCostPerSale` when it is there. In `current`, the leads the platforms count and their `cpl`. `changes.leadsChange` and `changes.cplChange` are in percent.
 
 One table, one row per client: spend, sales, MER, cost per sale, then leads and cost per lead for a client whose platforms count leads, each with its change against the period before, and the last sync. A `null` is not known, never 0.
 
@@ -51,7 +51,7 @@ The clients that need the agency today, the worst first.
 
 For each client, with `tenant`:
 1. `get_sync_status`: a source never read, or not read for a day or more while the ads sync every 2 hours.
-2. `get_anomalies`: the open ones, `critical` then `warning`. The values of a `spend` or `spend_zero` anomaly are in cents.
+2. `get_anomalies`: the open ones, `critical` then `warning`.
 3. `compare_performance` on the period, with `comparisonType: "previous_period"`. Spend with no sale: `allSources.current.sales` is 0 while `current.spend` is above 0. Leads that stopped: `current.leads` is 0 and `changes.leadsChange` reads -100. Sales with none credited to the ads: `attributed.current.purchases` is 0 while `allSources.current.sales` is above 0. The cost per sale of both periods is in `allSources`, `onlineCostPerSale` when it is there.
 4. `get_site_tags`: the `status` of `metrikiaPixel` and its `duplicated` flag, and the `duplicatedIds` of `meta` and `google`. `available` false means the tool cannot tell, never a fault. `not_installed` and `inactive` only say that the Tag Manager container does not fire the pixel, which may sit in the code of the site: they count next to sales with none credited.
 

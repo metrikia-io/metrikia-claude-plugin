@@ -13,7 +13,7 @@ Three rules hold even without that page: every call on a period carries the same
 
 ## Read
 
-`get_metrics` once: MER and its trend, `attributedByChannel`, and `roas.channelComparisons`, what Metrikia credits to each platform next to what the platform reports. The amounts of `channelComparisons` are in cents: divide them by 100. Those of `attributedByChannel` are not. Take the dates from `period`.
+`get_metrics` once: MER and its trend, `attributedByChannel`, and `roas.channelComparisons`, what Metrikia credits to each platform next to what the platform reports. Take the dates from `period`.
 
 ## Ask the data scientist
 
@@ -30,7 +30,7 @@ Compare the models, and read one journey if the user wants an example. Say what 
 ## On request
 
 - **Compare models**: `get_metrics` again with the same dates and `attributionModel: "first_touch"` for what opens, then `attributionModel: "last_touch"` for what closes. The default is `linear`. `markov_chain` needs 100 converted journeys and `shapley_value` 200: below that they read 0, which means unknown. Only the attributed figures follow the model, and no model says what would have happened without the ads.
-- **Read a journey**: `list_leads` with `status: "closed_won"`, then `get_attribution_journey` on the one the user wants. Each touchpoint carries its credit by model in `attributionCredits`. A journey holds clicks and visits: a mere view leaves no trace, and no touchpoint means no tracked visit.
+- **Read a journey**: `list_leads` with `status: "closed_won"`, then `get_attribution_journey` on the one the user wants. For the sales an ad took part in: `get_attribution_journey` with its `adId`, from `get_ads_performance` with `level: "ads"`, and the dates of the period. Each touchpoint carries its credit by model in `attributionCredits`. A journey holds clicks and visits: a mere view leaves no trace, and no touchpoint means no tracked visit.
 
 ## Deliver
 

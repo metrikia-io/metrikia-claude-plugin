@@ -33,7 +33,7 @@ With `tenant` on every call:
 1. `get_sync_status`: a source never read, or not read for a day or more. The report would miss its figures: say it to the user before writing, and offer `trigger_sync` with `tenant`, after a yes.
 2. `get_metrics` on the period, with `comparison: "previous_period"` for a week or `comparison: "previous_month"` for a month: `sales`, `spend`, `mer`, `currency`, and the `previousPeriod` it returns. Cite its dates, never rebuild them. With `onlineMer` or `salesByPlace`, the online figures lead and the total stands beside them.
 3. `get_metrics` on the dates of `previousPeriod`: the same figures, before.
-4. `compare_performance` on the period, with `comparisonType: "previous_period"` or `comparisonType: "previous_month"`, as above: in `allSources`, the sales counted and the cost per sale of both periods. In `current`, the leads the platforms count and their `cpl`, in cents: divide it by 100.
+4. `compare_performance` on the period, with `comparisonType: "previous_period"` or `comparisonType: "previous_month"`, as above: in `allSources`, the sales counted and the cost per sale of both periods. In `current`, the leads the platforms count and their `cpl`.
 5. `get_ads_performance` on the period, with `level: "campaigns"`: the campaigns that carry the spend and the sales.
 6. Only when the user asks for the targets: `get_brand_sheet`, its `targetCpa` and `targetCpl`. A `null` target was never set.
 
@@ -45,7 +45,7 @@ The user asks for the decisions and `ask_media_buyer` is listed: one question pe
 
 A refusal (not available for this account, turned off by its owner, the budget of the day used): say it for that client and take the decisions of the day instead.
 
-Otherwise, the decisions of the day: `get_budget_advice` with `tenant`, and `language` set to `fr` or `en` as the report. Use `analysis.budgetDecisions` as it stands: the verdict, the budget today and the next one, the reason, each campaign. Its amounts are not in cents. `targetMissing` true: nothing is decided, the target cost per purchase of the client is missing in its brand sheet.
+Otherwise, the decisions of the day: `get_budget_advice` with `tenant`, and `language` set to `fr` or `en` as the report. Use `analysis.budgetDecisions` as it stands: the verdict, the budget today and the next one, the reason, each campaign. `targetMissing` true: nothing is decided, the target cost per purchase of the client is missing in its brand sheet.
 
 ## Write the report
 

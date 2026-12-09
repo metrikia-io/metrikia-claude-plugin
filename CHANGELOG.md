@@ -1,5 +1,24 @@
 # Changelog
 
+## [3.0.0] - 2026-12-08
+
+The tools are those of the Metrikia MCP server 2.0.0, which this version needs.
+
+### Changed (BREAKING)
+- Every amount a Metrikia tool returns is in currency units, with its currency. The skills, the working method and the tools reference no longer divide any amount by 100: the cost per lead of a comparison, the spend of a campaign, what each platform is credited with, a spend anomaly. With a server older than 2.0.0, these amounts would read 100 times too high. The amount you give to record a sale stays in cents.
+
+### Added
+- Whether the tracking works, in one read: the verdict for the pixel and each ad platform, the ads that spend while their sales cannot reach them with the fix of each, and how the clicks of each platform reach their ad. `trust-check` reads it when no agent is open, with the last event of the pixel, the store and the CRM.
+- The URL parameters to set on the ads of a platform, and your tracked links with their clicks, leads, deals and revenue. A new tracked link is written only after your yes, like every write.
+- Day by day figures: 92 days at most for the account, 31 for the ads, where each day counts as one call of your limit. The dashboard draws its trend from the account figures, one point a day, in one call.
+- The wear Metrikia reads on each active ad: `creative-analysis` shows it when no agent is open.
+- The purchase journeys an ad took part in, next to the journey of one lead: `attribution-deep-dive` reads them on request.
+- The ids of each ad on its platform, its thumbnail, its reach and its new customers, and the campaign or ad set each anomaly is about, are in the tools reference.
+
+### Changed
+- 34 tools come with every account, where the plugin page and the tools reference said 30.
+- A campaign read on its own covers the last 30 full days by default, like every other read.
+
 ## [2.5.0] - 2026-12-08
 
 Ready for the directory of Claude. The tools are those of the Metrikia MCP server 1.12.0.

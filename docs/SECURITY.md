@@ -18,7 +18,7 @@ When you connect, your client opens a Metrikia page in your browser: from `/mcp`
 | Permission | What it opens |
 |---|---|
 | `mcp:read` | The read tools, the Metrikia Assistant, and the agents open to the account |
-| `mcp:write` | `create_lead`, `transition_lead`, `create_deal`, `declare_competitor`, `trigger_sync` |
+| `mcp:write` | `create_lead`, `transition_lead`, `create_deal`, `declare_competitor`, `create_tracked_link`, `trigger_sync` |
 
 The authorization page lists what is asked before you accept. A write tool refuses a session that does not hold `mcp:write`.
 
@@ -65,11 +65,11 @@ An agent reads the account through read tools only: no question makes it change 
 
 | What | Limit |
 |---|---|
-| Tool calls | 60 calls per minute per user, with bursts up to 120 calls |
+| Tool calls | 60 calls per minute per user, with bursts up to 120 calls. A series of ad figures day by day counts one call per day |
 | `ask_assistant` | 10 questions per 5 minutes per user |
 | Each agent | 10 questions per 5 minutes per user, 30 questions per 5 minutes for the whole account, and the daily budget of the account |
 | `trigger_sync` | 10 syncs per 5 minutes for the whole account, shared with the app |
-| `declare_competitor` | 20 declarations per hour for the whole account, shared with the app |
+| `declare_competitor` | 20 declarations per hour for the whole account, shared with the API |
 | Any request to the server | 600 requests per minute per user |
 
 A refused call comes back as a tool error that names the limit and the delay: `Rate limit reached (...). Retry in N seconds.` The response also carries `Retry-After`.

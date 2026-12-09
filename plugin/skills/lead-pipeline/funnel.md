@@ -20,7 +20,7 @@ The deals: one call per status with `limit: 1`, and read `total`.
 
 `list_deals` takes no date. Read it with `limit: 100` and `page: 1`, then `2`, and so on: deals come newest first by `closedAt`. Stop at the first row before the period, or when the rows read reach `total`. Say it when you stop before the end.
 
-A `pending` or `trial_pending` deal is not a sale. `totalAmount` is the amount booked and `cashCollected` the money kept, refunds deducted. Both are in the `currency` of the deal, not in cents: never add two currencies.
+A `pending` or `trial_pending` deal is not a sale. `totalAmount` is the amount booked and `cashCollected` the money kept, refunds deducted. Both are in the `currency` of the deal: never add two currencies.
 
 ## By source
 

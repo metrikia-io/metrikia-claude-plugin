@@ -13,8 +13,8 @@ Three rules hold even without that page: every call on a period carries the same
 
 ## Read
 
-1. `get_sync_status`: the last sync of each ad source.
-2. `get_metrics`: the sales of the store and the other sales, `suspectedDuplicatesRemoved`, the amounts in another currency, the reason of a `null`, and `roas.channelComparisons` (in cents, divide by 100), what Metrikia credits to each platform next to what it reports.
+1. `get_sync_status`: the last sync of each ad source, and in `trackingSources` the last event of the pixel, the last order and read of the store, the last read of the CRM.
+2. `get_metrics`: the sales of the store and the other sales, `suspectedDuplicatesRemoved`, the amounts in another currency, the reason of a `null`, and `roas.channelComparisons`, what Metrikia credits to each platform next to what it reports.
 
 ## Ask the data scientist
 
@@ -26,7 +26,7 @@ A drop has a day: ask the user what changed on their side that day, and send the
 
 ## Without an agent
 
-Add `get_ads_performance`: `totals.attributed` next to `totals.allSources`, the rows with `linked` false, and for a lead account the leads of the platform next to the `crm` block. Add `get_site_tags`: the `status` of `metrikiaPixel` in the Tag Manager container of the site, its `duplicated` flag and the `duplicatedIds` of `meta` and `google` (`available` false: the account reads no container). Say what can be read: a late source, the reason of a `null`, duplicates set aside, an account that sells while no sale is credited, the two counts of each platform, how the container loads the pixel. The visits the pixel saw, by source, are in `get_site_funnel`. Say what cannot be read here: the share of sales without a tracked visit, the payments tied to a visit, a pixel pasted in the code of the site. `ask_assistant` tells how to check the installation.
+Add `get_ads_performance`: `totals.attributed` next to `totals.allSources`, the rows with `linked` false, and for a lead account the leads of the platform next to the `crm` block. Add `get_site_tags`: the `status` of `metrikiaPixel` in the Tag Manager container of the site, its `duplicated` flag and the `duplicatedIds` of `meta` and `google` (`available` false: the account reads no container). Add `get_tracking_health` on the same days: its `verdict` for the pixel, each platform and its conversion API, and the payments tied to a visit, then `untrackedAdSpend`, the ads that spend while their sales cannot reach them, each with its fix. Say what can be read: a late source, the reason of a `null`, duplicates set aside, an account that sells while no sale is credited, the two counts of each platform, how the container loads the pixel, the verdict of the tracking and the spend its sales cannot reach. The visits the pixel saw, by source, are in `get_site_funnel`. Say what cannot be read here: the share of sales without a tracked visit. `ask_assistant` tells how to check the installation.
 
 ## Deliver
 
