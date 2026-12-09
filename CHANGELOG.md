@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.1.0] - 2026-12-10
+
+The tools are those of the Metrikia MCP server 2.0.0. No tool is added.
+
+### Added
+- `/metrikia:setup`: where to start, and what is missing for a complete attribution. It reads what is connected, the verdict of the tracking, how the site loads the pixel, the URL parameters of each ad platform and the targets of the brand sheet, then gives seven steps in order, from the first ad platform to the targets of the brand. It gives the next step only: what it brings, who does it, how to do it and how you will know it is done. Say when it is done, and it reads again before the next one.
+- The steps of each screen come from the Metrikia Assistant, which answers from the help of Metrikia: the skill writes no screen path from memory.
+
 ## [3.0.0] - 2026-12-08
 
 The tools are those of the Metrikia MCP server 2.0.0, which this version needs.

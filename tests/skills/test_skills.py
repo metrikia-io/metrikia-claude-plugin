@@ -310,6 +310,35 @@ class ListingTest(unittest.TestCase):
                 self.assertIn(entry, read(ROOT / listing))
 
 
+SETUP = PLUGIN / "skills" / "setup" / "SKILL.md"
+SETUP_READS = ("get_sync_status", "get_tracking_health", "get_site_tags", "get_utm_template", "get_brand_sheet")
+
+
+class SetupTest(unittest.TestCase):
+    def test_the_setup_reads_the_account_before_it_names_a_step(self) -> None:
+        page = read(SETUP)
+        reads, _, steps = page.partition("## The steps")
+        for tool in SETUP_READS:
+            with self.subTest(tool):
+                self.assertIn(f"`{tool}`", reads)
+        self.assertNotEqual("", steps)
+
+    def test_the_setup_takes_the_steps_of_a_screen_from_the_help_and_writes_none_itself(self) -> None:
+        page = read(SETUP)
+        self.assertIn("`ask_assistant`", page)
+        self.assertNotRegex(page, r"/app/|metrikia\.io/app|Settings, |Settings >")
+
+    def test_the_setup_writes_only_after_a_yes(self) -> None:
+        named = {tool for tool in WRITE_TOOLS if f"`{tool}`" in read(SETUP)}
+        self.assertEqual({"trigger_sync", "create_tracked_link"}, named)
+        for tool in named:
+            with self.subTest(tool):
+                self.assertIn("after a yes", line_with(SETUP, f"`{tool}`"))
+
+    def test_the_setup_gives_one_step_at_a_time(self) -> None:
+        self.assertIn("The next step only", read(SETUP))
+
+
 class VersionTest(unittest.TestCase):
     def test_the_manifests_share_one_version_and_the_changelog_opens_on_it(self) -> None:
         claude = json.loads(read(PLUGIN / ".claude-plugin" / "plugin.json"))["version"]
