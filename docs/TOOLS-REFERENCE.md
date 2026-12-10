@@ -1,12 +1,12 @@
 # Metrikia MCP Tools Reference
 
-Reference of the tools the Metrikia MCP server 2.0.0 lists. The server sends the schema of every tool to your client: when this page and the schema differ, the schema is right.
+Reference of the tools the Metrikia MCP server 2.2.0 lists. The server sends the schema of every tool to your client: when this page and the schema differ, the schema is right.
 
 **Endpoint:** `https://mcp.metrikia.io/api/v1/mcp`
 **Protocol:** JSON-RPC 2.0 over HTTP
 **Authentication:** OAuth 2.1 (see [SECURITY.md](SECURITY.md))
 
-34 tools come with every account: 27 read tools, `ask_assistant` and 6 write tools. Three more, one per agent, are listed only when the account and the user have access to that agent. `list_clients` is listed only to an owner or an admin of an agency, and to the Metrikia team (section 11).
+35 tools come with every account: 28 read tools, `ask_assistant` and 6 write tools. Three more, one per agent, are listed only when the account and the user have access to that agent. `list_clients` is listed only to an owner or an admin of an agency, and to the Metrikia team (section 11).
 
 | Family | Tools |
 |---|---|
@@ -16,7 +16,7 @@ Reference of the tools the Metrikia MCP server 2.0.0 lists. The server sends the
 | CRM | `list_leads`, `get_lead`, `list_deals` |
 | Organic traffic and email | `get_organic_search`, `get_analytics_traffic`, `get_page_insights`, `get_email_marketing_revenue` |
 | Competitors | `get_competitor_ads` |
-| Data and tracking | `get_sync_status`, `get_tracking_health`, `get_utm_template`, `get_site_tags` |
+| Data and tracking | `get_sync_status`, `get_tracking_health`, `get_utm_template`, `get_site_tags`, `get_setup_link` |
 | Tracked links | `list_tracked_links` |
 | Agents and assistant | `ask_assistant`, and when open: `ask_media_buyer`, `ask_creative_strategist`, `ask_data_scientist` |
 | Write | `create_lead`, `transition_lead`, `create_deal`, `declare_competitor`, `create_tracked_link`, `trigger_sync` |
@@ -241,6 +241,7 @@ The funnel of the site as the Metrikia pixel sees it, for the whole site and per
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `startDate`, `endDate` | string | the last 30 closed days | Period, 92 days at most |
+| `granularity` | string | `period` | `period`, or `hour` for one point per hour of the clock of the workspace: visitors, carts, checkouts started and orders |
 
 **Returns** the whole site (`total`) and each source (`bySource`, most visitors first): unique visitors, CTA clicks, visitors who clicked a CTA, opt-ins (leads created that Metrikia links to one of these visitors), `clickRatePercent` and `optInRatePercent`, with `ctaClicksRecordedSince`, `ctaClicksCoverThePeriod` and `definitions`. A visitor who came from several sources counts in each of them and once in the total. The visitors of a paid source compare with `landingPageViews` of `get_ads_performance`, never with its `outboundClicks`. A longer period answers `available: false`.
 
@@ -434,6 +435,19 @@ No parameter. **Returns** `available`, `container`, `readAt`, `readError`, `live
 ---
 
 ## 8. Tracked links
+
+### get_setup_link
+
+The link of the Metrikia screen where the user does one step of the setup, and what they do there. It connects nothing, installs nothing and changes nothing: the user clicks the link and acts on the screen. The link carries no secret and no right, the app checks the session and the role of the person who clicks.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `step` | string | required | `connect_platform`, `install_pixel`, `ad_links`, `conversions_return` or `brand_targets` |
+| `platform` | string | none | The provider the step is about (`meta_ads`, `google_ads`, `shopify`, `stripe`, `hubspot`, `google_tag_manager`...). Required for `connect_platform`, `ad_links` and `conversions_return` |
+
+**Returns** `step`, `platform`, `url`, `screen`, `whatTheClientDoes` and `whoCanDoIt`. A role that cannot do the step gets `access_denied` with `whoCanDoIt`, without a link. `unknown_step`, `platform_required` and `platform_not_available` say why no link is given.
+
+It always opens the account of the person who clicks. It takes no `tenant`: an agency sets up a client in the app.
 
 ### list_tracked_links
 

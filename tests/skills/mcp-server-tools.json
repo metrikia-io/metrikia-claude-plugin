@@ -1,10 +1,10 @@
 {
   "about": "The tools the Metrikia MCP server lists, with their arguments, read from the code of the server release below. Rebuild it from the server code when the server changes, never by hand.",
-  "server": "2.0.0",
-  "readOn": "2026-12-08",
+  "server": "2.2.0",
+  "readOn": "2026-12-10",
   "clientArgument": {
     "name": "tenant",
-    "on": "every tool but list_clients",
+    "on": "every tool but list_clients and get_setup_link",
     "for": "an owner or an admin of an agency, and the Metrikia team"
   },
   "listed": {
@@ -303,7 +303,8 @@
       "listed": "every account",
       "arguments": [
         "startDate",
-        "endDate"
+        "endDate",
+        "granularity"
       ]
     },
     {
@@ -312,6 +313,16 @@
       "scope": "read",
       "listed": "every account",
       "arguments": []
+    },
+    {
+      "name": "get_setup_link",
+      "family": "Data and tracking",
+      "scope": "read",
+      "listed": "every account",
+      "arguments": [
+        "step",
+        "platform"
+      ]
     },
     {
       "name": "get_store_catalog",
