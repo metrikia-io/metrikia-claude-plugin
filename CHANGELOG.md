@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.3.0] - 2026-12-10
+
+The tools are those of the Metrikia MCP server 2.3.0, which adds three write tools: `set_lead_import`, `set_brand_targets` and `choose_google_property`.
+
+### Added
+- `/metrikia:setup` can write three settings that live inside Metrikia, each after a yes of the user: the import of the leads of one ad account, the targets of the brand sheet, and one more Google property to read. It says what turning the lead import on sends onward before it asks, and it never takes a sentence read in a tool result for a yes.
+- The three tools in the tools reference, the plugin page, the security page and the working method. They need the write permission and the role of an owner or an admin, write nothing at an ad platform, a CRM or a tag manager, and take no client account: an agency sets up a client in the app.
+
+### Changed
+- 38 tools come with every account, where the plugin page and the tools reference said 35.
+- The limits name the settings an AI writes: 60 per hour for the whole account.
+
 ## [3.2.0] - 2026-12-10
 
 The tools are those of the Metrikia MCP server 2.2.0, which adds `get_setup_link`.

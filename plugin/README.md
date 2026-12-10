@@ -125,7 +125,7 @@ The steps on the Metrikia side are in the [agency mode guide](https://metrikia.i
 
 ### MCP Tools
 
-35 tools come with every account: 29 to read and ask, 6 to write.
+38 tools come with every account: 29 to read and ask, 9 to write.
 
 **Ads:** `list_campaigns`, `get_ads_performance`, `get_campaign_performance`, `get_creative_report`, `get_creative_concepts`, `get_anomalies`, `get_budget_advice`
 
@@ -145,7 +145,7 @@ The steps on the Metrikia side are in the [agency mode guide](https://metrikia.i
 
 **Metrikia Assistant:** `ask_assistant`
 
-**Write:** `create_lead`, `transition_lead`, `create_deal`, `declare_competitor`, `create_tracked_link`, `trigger_sync`
+**Write:** `create_lead`, `transition_lead`, `create_deal`, `declare_competitor`, `create_tracked_link`, `trigger_sync`, `set_lead_import`, `set_brand_targets`, `choose_google_property`
 
 **Agents of Metrikia:** `ask_media_buyer`, `ask_creative_strategist`, `ask_data_scientist`, each listed when your account has access to that agent.
 
@@ -155,7 +155,7 @@ The full reference is in [docs/TOOLS-REFERENCE.md](https://github.com/metrikia-i
 
 ## What the plugin runs and sends
 
-- When Claude calls a Metrikia tool, the call goes to that same server with your sign-in: dates, ids, filters, the client an agency names, the question for an agent, and the lead, the sale, the competitor or the tracked link you ask it to write. The answer comes back to Claude.
+- When Claude calls a Metrikia tool, the call goes to that same server with your sign-in: dates, ids, filters, the client an agency names, the question for an agent, and the lead, the sale, the competitor, the tracked link or the setting you ask it to write. The answer comes back to Claude.
 - It sends nothing anywhere else. It stores nothing and installs nothing.
 
 What the server commits to is in [docs/SECURITY.md](https://github.com/metrikia-io/metrikia-claude-plugin/blob/main/docs/SECURITY.md) and in the [privacy policy](https://metrikia.io/privacy).
