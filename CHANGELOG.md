@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.2.0] - 2026-12-10
+
+The tools are those of the Metrikia MCP server 2.2.0, which adds `get_setup_link`.
+
+### Added
+- `/metrikia:setup` gives the link of the screen where each step is done. The link comes from `get_setup_link`, a new read tool of the server: it opens the account of the person who clicks, carries no secret, and connects nothing by itself. A user whose role cannot do the step is told who can, without a link.
+- `get_setup_link` in the tools reference and in the tool list of the plugin page.
+
+### Changed
+- 35 tools come with every account, where the plugin page and the tools reference said 34.
+- `get_site_funnel` takes `granularity` in the tools reference, as the server has since its release 2.1.0.
+
 ## [3.1.0] - 2026-12-10
 
 The tools are those of the Metrikia MCP server 2.0.0. No tool is added.

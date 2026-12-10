@@ -338,6 +338,20 @@ class SetupTest(unittest.TestCase):
     def test_the_setup_gives_one_step_at_a_time(self) -> None:
         self.assertIn("The next step only", read(SETUP))
 
+    def test_the_setup_gives_the_link_of_the_screen_and_takes_it_from_the_server(self) -> None:
+        page = read(SETUP)
+        self.assertIn("`get_setup_link`", page)
+        for step in ("connect_platform", "install_pixel", "ad_links", "conversions_return", "brand_targets"):
+            with self.subTest(step):
+                self.assertIn(f"`{step}`", page)
+        self.assertIn("`url`", line_with(SETUP, "`get_setup_link` answers"))
+
+    def test_the_setup_never_sends_a_user_to_a_screen_their_role_closes(self) -> None:
+        self.assertIn("`whoCanDoIt`", line_with(SETUP, "`access_denied`"))
+
+    def test_the_setup_gives_no_link_for_a_client_of_an_agency(self) -> None:
+        self.assertIn("without `tenant`", line_with(SETUP, "an agency"))
+
 
 class VersionTest(unittest.TestCase):
     def test_the_manifests_share_one_version_and_the_changelog_opens_on_it(self) -> None:

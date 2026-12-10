@@ -45,6 +45,23 @@ Once the seven hold, three more sources widen the picture, each `available` fals
 
 Give its steps as written and say they come from the Metrikia Assistant. Write no screen, menu or button from memory: they change, and the help follows them. For step 4, show the `template` as it comes, with what each placeholder fills. A pixel on a site built in house is the work of whoever edits that site: say who does each step.
 
+## The link of the screen
+
+When `get_setup_link` is listed, give the user the link of the screen where the step is done, next to the steps of the assistant. Call it without `tenant`: it opens the account of the person who clicks, so an agency sets up a client in Metrikia itself and gets no link for it.
+
+| Step | `step` | `platform` |
+|---|---|---|
+| 1. An ad platform | `connect_platform` | the provider of the platform |
+| 2. The real sales | `connect_platform` | the provider of the store, the CRM or the payment tool |
+| 3. The pixel | `install_pixel`, or `connect_platform` with `google_tag_manager` | none, or `google_tag_manager` |
+| 4. The links of the ads | `ad_links` | the provider of the ad platform |
+| 6. The conversions | `conversions_return` | the provider of the ad platform |
+| 7. The targets | `brand_targets` | none |
+
+`get_setup_link` answers `url`, the screen it opens and `whatTheClientDoes`: give the link as it comes and say the user does the step there. The link connects nothing by itself, it carries no secret, and you never connect a platform, paste a key or publish a tag for the user.
+An `access_denied` comes with `whoCanDoIt`: say who can do the step and give no link.
+Step 5 has no screen of its own: it follows from the pixel and the sales of steps 2 and 3.
+
 ## Ask the data scientist
 
 Only when the account already sells and `ask_data_scientist` is listed. It ranks what is missing by what it costs.
@@ -57,7 +74,7 @@ A new account without a sale gets no question to an agent: there is nothing to r
 
 1. Where the setup stands, in one sentence: what already works.
 2. One table of the seven steps: done, partly, missing or unknown, each with the reading that says so. What no reading shows is unknown, never missing.
-3. The next step only: what it brings to this account, with the figure a reading gives, such as the spend at stake as written, who does it, the steps of the assistant, and how the user will know it is done.
+3. The next step only: what it brings to this account, with the figure a reading gives, such as the spend at stake as written, who does it, the link of its screen, the steps of the assistant, and how the user will know it is done.
 4. Ask the user to say when it is done. Then read again, confirm with the reading, and move to the next step.
 5. A source that waits for its first read: offer `trigger_sync`, after a yes.
 6. A link shared outside the ad platforms, in an email, a profile or with a partner: offer `create_tracked_link`, after a yes on its destination and its name.

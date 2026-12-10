@@ -125,7 +125,7 @@ The steps on the Metrikia side are in the [agency mode guide](https://metrikia.i
 
 ### MCP Tools
 
-34 tools come with every account: 28 to read and ask, 6 to write.
+35 tools come with every account: 29 to read and ask, 6 to write.
 
 **Ads:** `list_campaigns`, `get_ads_performance`, `get_campaign_performance`, `get_creative_report`, `get_creative_concepts`, `get_anomalies`, `get_budget_advice`
 
@@ -139,7 +139,7 @@ The steps on the Metrikia side are in the [agency mode guide](https://metrikia.i
 
 **Competitors:** `get_competitor_ads`
 
-**Data and tracking:** `get_sync_status`, `get_tracking_health`, `get_utm_template`, `get_site_tags`
+**Data and tracking:** `get_sync_status`, `get_tracking_health`, `get_utm_template`, `get_site_tags`, `get_setup_link`
 
 **Tracked links:** `list_tracked_links`
 
