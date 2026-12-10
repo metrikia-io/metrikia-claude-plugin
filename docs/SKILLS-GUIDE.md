@@ -14,6 +14,20 @@ What you tell the skill changes the answer: a stock-out, a promotion, a price, a
 
 ---
 
+## /metrikia:setup
+
+**When:** you start with Metrikia, you connect a new source, or you want to know what is missing for a complete attribution.
+
+**Asks:** the Metrikia Assistant for the steps of each screen, one step at a time. The data scientist, when your account already sells, to rank what is missing by what it costs.
+
+**Reads:** the ad sources and their last sync, the last sign of life of the pixel, the store and the CRM, the verdict of the tracking and the ads whose sales cannot reach them, how the Tag Manager container of the site loads the pixel, the URL parameters of each connected ad platform, and the targets of the brand sheet.
+
+**You get:** where your setup stands, one table of seven steps from the first ad platform to the targets of the brand, then the next step only: what it brings, who does it, how to do it and how you will know it is done.
+
+**Then:** say when the step is done. The skill reads again, confirms it with the reading, and moves to the next one.
+
+**Good to know:** it writes no screen path from memory. The steps come from the help of Metrikia, which follows the screens.
+
 ## /metrikia:next-actions
 
 **When:** you want to know what to do today or this week, not a report.

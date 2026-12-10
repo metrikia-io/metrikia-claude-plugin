@@ -1,0 +1,64 @@
+---
+name: setup
+description: Use when the user starts with Metrikia or has just connected it, asks where to begin, how to connect an ad platform, a store, a payment tool or a CRM, how to install the pixel or tag the links of the ads, what is still missing for a complete attribution, or how to make the tracking of the account more complete and more useful.
+---
+
+# Setup
+
+What is in place, what is missing for an attribution that holds, and the next step to take, one at a time, until each sale finds the ad that brought it.
+
+First read `references/working-method.md`, in the folder of this skill. Every Metrikia skill holds the same page: once per session is enough. Answer in the language of the user. Period: the one the user names, otherwise the last 30 days, ending yesterday.
+
+Three rules hold even without that page: every call on a period carries the same first and last day, the figures of an agent stay as written, and the user decides line by line. No Metrikia tool is listed: the account is not connected (`/mcp` in Claude Code, Customize then Connectors on claude.ai), give no figure and no advice of your own. `references/errors.md` has the steps, and what to do when a call is refused or empty.
+
+## Read
+
+1. `get_sync_status`: the ad sources with their last sync, and in `trackingSources` whether a pixel, a store and a CRM are found, each with its last sign of life.
+2. `get_tracking_health`: in `verdict`, the pixel with its `pageCoverage`, each ad platform of `sources` with its `capi` state (`enabled`, `suspended` or `disabled`), and `paymentLinking`, how the payments reach the journey that led to them. The verdict says whether events arrive, never whether the sales are tied to a visit. Then `untrackedAdSpend`, the ads that spend while their sales cannot reach them, each with its `issue` and its `fix`.
+3. `get_site_tags`: how the Tag Manager container of the site loads the pixel, in `metrikiaPixel` with its `status` and `duplicated`, and how far an installation went, in `install`. `available` false: the account reads no container, and the pixel may still sit in the code of the site. A pixel that is `found` while the container reads `not_installed` is loaded by the code of the site: one way to install it, not a fault.
+4. `get_utm_template`, once per connected ad platform: the `template` to set on its ads, and `adoption`, how its paid clicks reach their ad today.
+5. `get_brand_sheet`: the targets and the offers the agents read. A `null` was never filled.
+
+A read that the role of the user closes is said as closed, with who can open it: an owner or an admin. An account that connected its first source a moment ago has nothing to read yet: say it, give the first step, and read again later.
+
+## The steps, in this order
+
+Each step rests on the one before it. The way the account sells decides step 2: a store for a shop, a CRM for a sales team, a payment tool for both.
+
+| Step | What it brings | Done when |
+|---|---|---|
+| 1. An ad platform is connected | The spend, the campaigns and the ads | `dataSources` lists it with a `lastSyncAt` |
+| 2. The real sales come in | Sales that do not depend on what a platform claims | `store` or `crm` is `found`, or `get_metrics` shows sales over the period |
+| 3. The pixel is on every page of the site | The visit that ties an ad to a sale | `pixel` is `found` with a recent `lastEventAt`, `pageCoverage` leaves no page of the ads out, and `duplicated` is false |
+| 4. The links of the ads carry their ad | Each paid click reaches its ad | `untrackedAdSpend` holds no `no_ad_id` and no `frozen_ad_id` |
+| 5. The sales reach a visit | Each sale finds the journey that led to it | `paymentLinking` is not `weak`, and no ad is listed as `no_tracked_visit`. Say what its `covers` leaves out, as written |
+| 6. The conversions go back to the platforms | Platforms that learn from the real sales | `capi` reads `enabled` for each platform the account spends on. `suspended` is said with its platform |
+| 7. The targets are in the brand sheet | Advice sized on the goal of the brand | The targets of `get_brand_sheet` that fit the account are filled |
+
+Once the seven hold, three more sources widen the picture, each `available` false until it is connected: `get_organic_search`, `get_analytics_traffic` and `get_email_marketing_revenue`. Offer them when the user asks for more, never before.
+
+## How to do a step
+
+`ask_assistant` answers from the help of Metrikia, with the screens and the buttons of the day. Ask it one question, for the step to take now, with what the user named:
+
+> How do I [connect this ad platform, connect this store, this payment tool or this CRM, install the pixel on this kind of site, set the URL parameters on the ads of this platform, send the conversions back to this platform, fill the targets of the brand sheet]? My role in the account is [owner, admin, or another one]. My site runs on [what the user said].
+
+Give its steps as written and say they come from the Metrikia Assistant. Write no screen, menu or button from memory: they change, and the help follows them. For step 4, show the `template` as it comes, with what each placeholder fills. A pixel on a site built in house is the work of whoever edits that site: say who does each step.
+
+## Ask the data scientist
+
+Only when the account already sells and `ask_data_scientist` is listed. It ranks what is missing by what it costs.
+
+> What is missing in the setup of my account for a complete attribution over [period]? Rank what to fix first by the sales or the spend it leaves without a source, say since when, and who should do it. In place: [steps done]. Missing or in doubt: [steps]. Changed on my side: [site, pixel, payment, or nothing known]
+
+A new account without a sale gets no question to an agent: there is nothing to rank yet.
+
+## Deliver
+
+1. Where the setup stands, in one sentence: what already works.
+2. One table of the seven steps: done, partly, missing or unknown, each with the reading that says so. What no reading shows is unknown, never missing.
+3. The next step only: what it brings to this account, with the figure a reading gives, such as the spend at stake as written, who does it, the steps of the assistant, and how the user will know it is done.
+4. Ask the user to say when it is done. Then read again, confirm with the reading, and move to the next step.
+5. A source that waits for its first read: offer `trigger_sync`, after a yes.
+6. A link shared outside the ad platforms, in an email, a profile or with a partner: offer `create_tracked_link`, after a yes on its destination and its name.
+7. Everything holds: say it, then offer the trust-check skill for the figures or the next-actions skill for the decisions.

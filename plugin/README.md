@@ -67,6 +67,7 @@ On claude.ai, open the plugin in **Customize**, **Plugins**, and turn its switch
 
 | Skill | What it answers |
 |-------|-------------|
+| `/metrikia:setup` | Where do I start, what is missing for a complete attribution, and what is my next step? |
 | `/metrikia:next-actions` | What do I do today? A few actions, in order |
 | `/metrikia:weekly-report` | How did the week go, and what do I decide for the next one? |
 | `/metrikia:dashboard` | Show me the account and the ads on one page, with the decisions and the proof of every figure |
