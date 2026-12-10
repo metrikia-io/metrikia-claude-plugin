@@ -1,12 +1,12 @@
 # Metrikia MCP Tools Reference
 
-Reference of the tools the Metrikia MCP server 2.2.0 lists. The server sends the schema of every tool to your client: when this page and the schema differ, the schema is right.
+Reference of the tools the Metrikia MCP server 2.3.0 lists. The server sends the schema of every tool to your client: when this page and the schema differ, the schema is right.
 
 **Endpoint:** `https://mcp.metrikia.io/api/v1/mcp`
 **Protocol:** JSON-RPC 2.0 over HTTP
 **Authentication:** OAuth 2.1 (see [SECURITY.md](SECURITY.md))
 
-35 tools come with every account: 28 read tools, `ask_assistant` and 6 write tools. Three more, one per agent, are listed only when the account and the user have access to that agent. `list_clients` is listed only to an owner or an admin of an agency, and to the Metrikia team (section 11).
+38 tools come with every account: 28 read tools, `ask_assistant` and 9 write tools. Three more, one per agent, are listed only when the account and the user have access to that agent. `list_clients` is listed only to an owner or an admin of an agency, and to the Metrikia team (section 11).
 
 | Family | Tools |
 |---|---|
@@ -19,7 +19,7 @@ Reference of the tools the Metrikia MCP server 2.2.0 lists. The server sends the
 | Data and tracking | `get_sync_status`, `get_tracking_health`, `get_utm_template`, `get_site_tags`, `get_setup_link` |
 | Tracked links | `list_tracked_links` |
 | Agents and assistant | `ask_assistant`, and when open: `ask_media_buyer`, `ask_creative_strategist`, `ask_data_scientist` |
-| Write | `create_lead`, `transition_lead`, `create_deal`, `declare_competitor`, `create_tracked_link`, `trigger_sync` |
+| Write | `create_lead`, `transition_lead`, `create_deal`, `declare_competitor`, `create_tracked_link`, `trigger_sync`, `set_lead_import`, `set_brand_targets`, `choose_google_property` |
 | Agencies | `list_clients`, and the `tenant` argument of the other tools |
 
 | Conventions | |
@@ -564,6 +564,44 @@ Give `facebookPageId` or `searchTerms`. **Returns** `declared`, `created` and `c
 
 **Returns** `dispatched`, `message`, `dataSourceId`. The sync runs in the background and overwrites the figures Metrikia stored with those of the platforms: read `get_sync_status` a few minutes later. A sample account has nothing to sync.
 
+### set_lead_import
+
+Turns on or off the import of the leads of one selected ad account of a connected ad platform. It changes a setting of Metrikia and writes nothing at an ad platform, a CRM or a tag manager. Turning it on has consequences to say before the yes: the leads of the forms of that ad account enter Metrikia, then go to the webhooks of the account and, when the conversions return is on, to the ad platform, where an event cannot be taken back. Owner or admin of the account only.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `dataSourceId` | string | required | The connected ad platform, from `get_sync_status` |
+| `adAccountId` | string | required | The id of the ad account on the platform, as the app shows it. It must be one of the selected accounts |
+| `enabled` | bool | required | `true` imports the leads of this ad account, `false` stops |
+
+**Returns** `changed`, `dataSourceId`, `previous` with the `leadImport` before, `adAccount` with its `leadImport` now, and `selectedAccounts`. `changed` false: the account was already in that state and nothing was written. An ad account that is not selected is refused with the ids of the selected ones.
+
+### set_brand_targets
+
+Fills the targets of the brand sheet, the ones `get_brand_sheet` reads and the agents size their advice on. It changes a setting of Metrikia only. Owner or admin of the account only.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `targetRoas` | number | | The ROAS to reach, a multiple such as 3.5, from 0.1 to 100 |
+| `targetCplCents` | int | | The target cost per lead, in cents |
+| `monthlyBudgetCents` | int | | The monthly ad budget, in cents |
+| `primaryObjective` | string | | `sales`, `leads`, `traffic` or `awareness` |
+
+Give at least one. A target that is not given stays as it is, a target that is given replaces the value before. **Returns** `changed`, `saved` (the targets given, amounts in currency units), `previous` (the same targets before, `null` for one never set) and `currency`. `changed` false: the targets already held these values and nothing was written.
+
+### choose_google_property
+
+Adds one property to the Google properties the account reads: a Search Console site or a Google Analytics 4 property. It changes a setting of Metrikia and nothing at Google, which is only asked which properties the connection can see. It never removes a property: the user removes one in the app. Owner or admin of the account only.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `source` | string | required | `search_console` or `google_analytics` |
+| `property` | string | required | The Search Console site as Search Console writes it (`sc-domain:example.com` or `https://example.com/`), or the Google Analytics property name (`properties/123456789`) |
+
+**Returns** `source`, `property`, `changed` and `read`, the properties the account now reads. A property the connection does not list is refused. An account reads 20 Search Console sites and 10 Analytics properties at most. A property that is added starts the read of its history.
+
+The three settings tools, `set_lead_import`, `set_brand_targets` and `choose_google_property`, take no `tenant`: a setting is written on the account of the person connected, and an agency sets up a client in the app. Each write is recorded in the activity of the account with the connection that wrote it.
+
 ---
 
 ## 11. Agencies
@@ -585,7 +623,7 @@ An owner or an admin of an agency, connected through OAuth with the code of thei
 | `tenant` | string | | The slug or the id of a client, from `list_clients`. Without it, the call reads your own account |
 
 - One call acts on that client only: nothing is kept between calls.
-- The agency acts there as an admin of that account: every tool, the write tools included.
+- The agency acts there as an admin of that account: every tool, the write tools included, but the three settings tools and `get_setup_link`, which act on your own account only.
 - Every call on a client is audited, and its result opens with a line that says so.
 - A question to an agent on a client is kept as a conversation of that client and spends its AI allowance. An agent tool is listed when your own account may use it, and answers on a client when an admin of that client may use it.
 - A misspelled argument is refused: the call never runs on your own account instead.
@@ -613,6 +651,7 @@ An owner or an admin of an agency, connected through OAuth with the code of thei
 | Each agent | 10 questions per 5 minutes per user, 30 questions per 5 minutes for the whole account, and the daily budget of the account |
 | `trigger_sync` | 10 syncs per 5 minutes for the whole account, shared with the app |
 | `declare_competitor` | 20 declarations per hour for the whole account, shared with the API |
+| A setting written by an AI | 60 per hour for the whole account |
 | Any request to the server | 600 requests per minute per user |
 
 ## Errors

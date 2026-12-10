@@ -1,10 +1,10 @@
 {
   "about": "The tools the Metrikia MCP server lists, with their arguments, read from the code of the server release below. Rebuild it from the server code when the server changes, never by hand.",
-  "server": "2.2.0",
+  "server": "2.3.0",
   "readOn": "2026-12-10",
   "clientArgument": {
     "name": "tenant",
-    "on": "every tool but list_clients and get_setup_link",
+    "on": "every tool but list_clients, get_setup_link, set_lead_import, set_brand_targets and choose_google_property",
     "for": "an owner or an admin of an agency, and the Metrikia team"
   },
   "listed": {
@@ -50,6 +50,16 @@
       "arguments": [
         "question",
         "conversationId"
+      ]
+    },
+    {
+      "name": "choose_google_property",
+      "family": "Write",
+      "scope": "write",
+      "listed": "every account",
+      "arguments": [
+        "source",
+        "property"
       ]
     },
     {
@@ -418,6 +428,29 @@
       "listed": "every account",
       "arguments": [
         "includeArchived"
+      ]
+    },
+    {
+      "name": "set_brand_targets",
+      "family": "Write",
+      "scope": "write",
+      "listed": "every account",
+      "arguments": [
+        "targetRoas",
+        "targetCplCents",
+        "monthlyBudgetCents",
+        "primaryObjective"
+      ]
+    },
+    {
+      "name": "set_lead_import",
+      "family": "Write",
+      "scope": "write",
+      "listed": "every account",
+      "arguments": [
+        "dataSourceId",
+        "adAccountId",
+        "enabled"
       ]
     },
     {

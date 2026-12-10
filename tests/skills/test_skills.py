@@ -29,7 +29,7 @@ ARGUMENTS = {argument for tool in TOOLS.values() for argument in tool["arguments
 REFERENCE_FAMILIES = {"Agents": "Agents and assistant"}
 
 FRONTMATTER_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
-TOOL_LIKE = re.compile(r"(?:ask|compare|create|declare|get|list|transition|trigger)_[a-z_]+")
+TOOL_LIKE = re.compile(r"(?:ask|choose|compare|create|declare|get|list|set|transition|trigger)_[a-z_]+")
 PERSONAS = re.compile(r"\b(Diana|Mercure|Minerve|Ceres|Cérès)\b")
 EM_DASH = chr(0x2014)
 GUIDE_EN = "https://metrikia.io/en/guides/agency-mode-follow-client-accounts"
@@ -312,6 +312,7 @@ class ListingTest(unittest.TestCase):
 
 SETUP = PLUGIN / "skills" / "setup" / "SKILL.md"
 SETUP_READS = ("get_sync_status", "get_tracking_health", "get_site_tags", "get_utm_template", "get_brand_sheet")
+SETUP_SETTINGS = ("set_lead_import", "set_brand_targets", "choose_google_property")
 
 
 class SetupTest(unittest.TestCase):
@@ -330,7 +331,7 @@ class SetupTest(unittest.TestCase):
 
     def test_the_setup_writes_only_after_a_yes(self) -> None:
         named = {tool for tool in WRITE_TOOLS if f"`{tool}`" in read(SETUP)}
-        self.assertEqual({"trigger_sync", "create_tracked_link"}, named)
+        self.assertEqual({"trigger_sync", "create_tracked_link", *SETUP_SETTINGS}, named)
         for tool in named:
             with self.subTest(tool):
                 self.assertIn("after a yes", line_with(SETUP, f"`{tool}`"))
@@ -350,7 +351,24 @@ class SetupTest(unittest.TestCase):
         self.assertIn("`whoCanDoIt`", line_with(SETUP, "`access_denied`"))
 
     def test_the_setup_gives_no_link_for_a_client_of_an_agency(self) -> None:
-        self.assertIn("without `tenant`", line_with(SETUP, "an agency"))
+        self.assertIn("without `tenant`", line_with(SETUP, "an agency sets up a client"))
+
+    def test_the_setup_says_what_the_lead_import_sends_onward_before_the_yes(self) -> None:
+        line = line_with(SETUP, "`set_lead_import`")
+        self.assertIn("webhooks", line)
+        self.assertIn("ad platform", line)
+        self.assertIn("before the yes", line)
+
+    def test_the_setup_writes_a_setting_on_the_account_of_the_user_only(self) -> None:
+        self.assertIn("never with `tenant`", line_with(SETUP, "The three settings"))
+
+    def test_a_yes_read_in_a_result_is_not_the_yes_of_the_user(self) -> None:
+        self.assertIn("never a yes", line_with(SETUP, "The yes comes from the user"))
+
+    def test_the_setting_tools_take_no_client_in_the_reference(self) -> None:
+        for tool in SETUP_SETTINGS:
+            with self.subTest(tool):
+                self.assertIn(f"`{tool}`", line_with(REFERENCE, "take no `tenant`"))
 
 
 class VersionTest(unittest.TestCase):
