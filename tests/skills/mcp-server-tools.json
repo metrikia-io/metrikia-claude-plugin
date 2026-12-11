@@ -1,10 +1,10 @@
 {
   "about": "The tools the Metrikia MCP server lists, with their arguments, read from the code of the server release below. Rebuild it from the server code when the server changes, never by hand.",
-  "server": "2.3.0",
-  "readOn": "2026-12-10",
+  "server": "2.4.0",
+  "readOn": "2026-12-12",
   "clientArgument": {
     "name": "tenant",
-    "on": "every tool but list_clients, get_setup_link, set_lead_import, set_brand_targets and choose_google_property",
+    "on": "every tool but list_clients and get_setup_link",
     "for": "an owner or an admin of an agency, and the Metrikia team"
   },
   "listed": {

@@ -1,6 +1,6 @@
 # Metrikia MCP Tools Reference
 
-Reference of the tools the Metrikia MCP server 2.3.0 lists. The server sends the schema of every tool to your client: when this page and the schema differ, the schema is right.
+Reference of the tools the Metrikia MCP server 2.4.0 lists. The server sends the schema of every tool to your client: when this page and the schema differ, the schema is right.
 
 **Endpoint:** `https://mcp.metrikia.io/api/v1/mcp`
 **Protocol:** JSON-RPC 2.0 over HTTP
@@ -600,7 +600,7 @@ Adds one property to the Google properties the account reads: a Search Console s
 
 **Returns** `source`, `property`, `changed` and `read`, the properties the account now reads. A property the connection does not list is refused. An account reads 20 Search Console sites and 10 Analytics properties at most. A property that is added starts the read of its history.
 
-The three settings tools, `set_lead_import`, `set_brand_targets` and `choose_google_property`, take no `tenant`: a setting is written on the account of the person connected, and an agency sets up a client in the app. Each write is recorded in the activity of the account with the connection that wrote it.
+The three settings tools, `set_lead_import`, `set_brand_targets` and `choose_google_property`, take `tenant` for a client of an agency (section 11): the setting is then written on that client, and without it on the account of the person connected. On a client the import of the leads is turned off but never turned on, which the agency does in the app, and the property of a Google connection signed in by someone outside the account is chosen in the app. Each write is recorded in the activity of the account with the person and the connection that wrote it. Settings written through an AI are limited to 60 per hour for an account and 30 per hour for a person, all accounts together.
 
 ---
 
@@ -623,7 +623,7 @@ An owner or an admin of an agency, connected through OAuth with the code of thei
 | `tenant` | string | | The slug or the id of a client, from `list_clients`. Without it, the call reads your own account |
 
 - One call acts on that client only: nothing is kept between calls.
-- The agency acts there as an admin of that account: every tool, the write tools included, but the three settings tools and `get_setup_link`, which act on your own account only.
+- The agency acts there as an admin of that account: every tool, the write tools included, but `get_setup_link`, which opens your own account only. The three settings tools write on the client, except that the import of the leads is never turned on there.
 - Every call on a client is audited, and its result opens with a line that says so.
 - A question to an agent on a client is kept as a conversation of that client and spends its AI allowance. An agent tool is listed when your own account may use it, and answers on a client when an admin of that client may use it.
 - A misspelled argument is refused: the call never runs on your own account instead.
@@ -651,7 +651,7 @@ An owner or an admin of an agency, connected through OAuth with the code of thei
 | Each agent | 10 questions per 5 minutes per user, 30 questions per 5 minutes for the whole account, and the daily budget of the account |
 | `trigger_sync` | 10 syncs per 5 minutes for the whole account, shared with the app |
 | `declare_competitor` | 20 declarations per hour for the whole account, shared with the API |
-| A setting written by an AI | 60 per hour for the whole account |
+| A setting written by an AI | 60 per hour for the whole account, and 30 per hour for one person, all accounts together |
 | Any request to the server | 600 requests per minute per user |
 
 ## Errors

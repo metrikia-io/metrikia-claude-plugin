@@ -70,7 +70,7 @@ An agent reads the account through read tools only: no question makes it change 
 | Each agent | 10 questions per 5 minutes per user, 30 questions per 5 minutes for the whole account, and the daily budget of the account |
 | `trigger_sync` | 10 syncs per 5 minutes for the whole account, shared with the app |
 | `declare_competitor` | 20 declarations per hour for the whole account, shared with the API |
-| A setting written by an AI | 60 per hour for the whole account |
+| A setting written by an AI | 60 per hour for the whole account, and 30 per hour for one person, all accounts together |
 | Any request to the server | 600 requests per minute per user |
 
 A refused call comes back as a tool error that names the limit and the delay: `Rate limit reached (...). Retry in N seconds.` The response also carries `Retry-After`.
