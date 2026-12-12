@@ -56,7 +56,7 @@ There is no API key. In Claude Code, run `/mcp`, select the Metrikia server (`pl
 ### The plugin is off
 
 1. Run `/plugin`, open the **Installed** tab, select **Metrikia**, then **Enable plugin**, and close the panel.
-2. Run `/reload-plugins`, or `/reload-plugins --force` when Claude Code says that the reload changes the MCP tools.
+2. Run `/reload-plugins`. When Claude Code warns that the reload changes the MCP tools and skips it, run the command again with its force option, as the Claude Code documentation writes it.
 3. Run `/mcp`: the Metrikia server is listed. Sign in there if it asks.
 
 On claude.ai, open the plugin in **Customize**, **Plugins**, and turn its switch on. The **Errors** tab of `/plugin` says why a plugin does not load.
