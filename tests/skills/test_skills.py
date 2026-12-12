@@ -466,6 +466,11 @@ class DirectoryTest(unittest.TestCase):
         self.assertEqual(width, height)
         self.assertTrue(512 <= width <= 2048)
 
+    def test_the_manifest_names_the_icon_of_the_listing(self) -> None:
+        icon = json.loads(read(PLUGIN / ".claude-plugin" / "plugin.json")).get("icon", "")
+        self.assertTrue(icon.startswith("./"), icon)
+        self.assertEqual((PLUGIN / ".claude-plugin" / "icon.png").resolve(), (PLUGIN / icon).resolve())
+
     def test_its_files_other_than_images_stay_within_the_budget(self) -> None:
         total = sum(path.stat().st_size for path in plugin_files() if path.suffix != ".png")
         self.assertLessEqual(total, DIRECTORY_TEXT_BUDGET)

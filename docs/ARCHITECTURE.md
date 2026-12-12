@@ -31,7 +31,7 @@ metrikia-claude-plugin/
 |-- plugin/                  # The plugin: what the directory of Claude installs
 |   |-- .claude-plugin/
 |   |   |-- plugin.json      # Manifest for Claude
-|   |   +-- icon.png         # Icon of the listing (512 px, read once)
+|   |   +-- icon.png         # Icon of the listing (512 px, read once), named by `icon` in the manifest
 |   |-- .mcp.json            # The Metrikia MCP server
 |   |-- skills/<name>/
 |   |   |-- SKILL.md         # The skill, with its own pages when it needs them
