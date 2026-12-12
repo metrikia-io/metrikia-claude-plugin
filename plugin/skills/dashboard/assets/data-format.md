@@ -52,7 +52,7 @@ A figure whose value before nobody gave, but whose change a tool gave in percent
 | `start` | `min` 0 and `max` `unlocksDaily`. With `moneyUnknown`: `null` |
 | `make`, `fix` | `min` and `max` both 0 |
 
-`planTotal.daily` more than 0.5 away from the sum of the `min` or of the `max` of the lines, or a line with a `null`: write `planMismatch` with `announced` (`planTotal.daily`), `by` (`planTotal.by`), `min` and `max` (the two sums).
+`planTotal.daily` more than 0.5 away from the sum of the `min` or of the `max` of the lines, or a line with a `null`: write `planMismatch` with `announced` (`planTotal.daily`), `by` (the `by` of `planTotal`), `min` and `max` (the two sums).
 
 ## campaigns and creatives
 

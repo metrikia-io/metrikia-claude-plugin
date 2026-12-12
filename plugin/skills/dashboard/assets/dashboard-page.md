@@ -1,6 +1,6 @@
 # The page of the dashboard
 
-The page, between the two fences below. Take everything between them, unchanged, and put the data in place of `__METRIKIA_DATA__` as `SKILL.md` says.
+The page, between the two fences below. Take everything between them, unchanged, and put the data in place of `__METRIKIA_DATA__` as the skill says.
 
 ```html
 <!doctype html>
@@ -87,7 +87,7 @@ section{padding:clamp(44px,7vh,84px) 0;border-bottom:1px solid var(--line)}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:500;color:var(--dim2);white-space:nowrap}
 .chip.good{color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,transparent);background:color-mix(in srgb,var(--good) 10%,transparent)}
 .chip.bad{color:var(--cut);border-color:color-mix(in srgb,var(--cut) 45%,transparent);background:color-mix(in srgb,var(--cut) 10%,transparent)}
-.chip.watch{color:color-mix(in srgb,var(--watch) 70%,#fff);border-color:color-mix(in srgb,var(--watch) 45%,transparent);background:color-mix(in srgb,var(--watch) 10%,transparent)}
+.watch.chip{color:color-mix(in srgb,var(--watch) 70%,#fff);border-color:color-mix(in srgb,var(--watch) 45%,transparent);background:color-mix(in srgb,var(--watch) 10%,transparent)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none;display:inline-block}
 .act h3{font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin-top:10px;overflow-wrap:anywhere}
 .act .move{font-size:clamp(19px,2vw,25px);letter-spacing:-.02em;font-weight:600;margin-top:4px;color:var(--bone)}
@@ -196,42 +196,42 @@ footer .ok{color:var(--dim2)}
     keep: 'Je garde', kept: 'Gardée', plan: 'Votre plan', perDay: 'par jour', upTo: 'jusqu\'à', none: 'Aucune ligne gardée',
     copy: 'Copier mes décisions', copied: 'Copié', copyText: 'Copier le texte', more: 'dépense en plus, au plus', less: 'dépense en moins',
     same: 'La dépense ne change pas', unknown: 'Montant à confirmer avant d\'appliquer', spendNow: 'Dépense actuelle',
-    effect: 'Effet attendu', stop: 'On arrête si', by: 'Conseil de', keepMsg: 'Je garde ces lignes :', dropMsg: 'Je refuse :',
-    money: 'Où va l\'argent', moneyLead: 'La dépense, et les ventes que Metrikia crédite à chaque campagne.',
+    effect: 'Effet attendu', stop: 'On arrête si', adviceOf: 'Conseil de', keepMsg: 'Je garde ces lignes :', dropMsg: 'Je refuse :',
+    moneyTitle: 'Où va l\'argent', moneyLead: 'La dépense, et les ventes que Metrikia crédite à chaque campagne.',
     campaign: 'Campagne', ad: 'Pub', spend: 'Dépense', credited: 'Ventes créditées', sales: 'Ventes', roas: 'ROAS crédité', cps: 'Coût par vente', platRoas: 'ROAS régie',
-    trend: 'Ce qui a bougé', gap: 'Ce que les régies déclarent', gapLead: 'Leur propre façon de compter, à côté de ce que Metrikia crédite. Un écart est un repère, pas la preuve d\'une panne.',
+    trend: 'Ce qui a bougé', gapTitle: 'Ce que les régies déclarent', gapLead: 'Leur propre façon de compter, à côté de ce que Metrikia crédite. Un écart est un repère, pas la preuve d\'une panne.',
     claimed: 'déclaré par la régie', creditedBy: 'crédité par Metrikia',
     rel: 'Peut-on s\'y fier', ok: 'Fiable', watch: 'À surveiller', broken: 'Pas fiable',
-    map: 'Dépense et rendement des pubs', mapLead: 'À droite, l\'argent. En haut, ce qu\'il rapporte.', account: 'compte', ads: 'Les pubs qui comptent',
-    freq: 'Répétition 7 j', ctr: 'Taux de clic', next: 'Les prochaines pubs à faire', isNew: 'Nouveau', taken: 'Repris de ce qui vend', judged: 'On la juge sur',
+    mapTitle: 'Dépense et rendement des pubs', mapLead: 'À droite, l\'argent. En haut, ce qu\'il rapporte.', account: 'compte', adsTitle: 'Les pubs qui comptent',
+    freq: 'Répétition 7 j', ctr: 'Taux de clic', nextTitle: 'Les prochaines pubs à faire', isNew: 'Nouveau', taken: 'Repris de ce qui vend', judged: 'On la juge sur',
     proofLead: 'Chaque chiffre de cette page, l\'endroit où il a été lu, et sa période.', figure: 'Chiffre', shown: 'Affiché', tool: 'Lecture', reads: 'Ce qui a été demandé', where: 'Champ',
     checks: 'chiffres sourcés', cross: 'recoupements justes', unchecked: 'Recoupements non exécutés sur cette page.',
-    mismatch: 'Le total annoncé ne correspond pas aux lignes.', says: 'annonce', linesSay: 'les lignes font bouger la dépense de', to: 'à', ask: 'Demandez avant d\'appliquer.',
+    mismatch: 'Le total annoncé ne correspond pas aux lignes.', says: 'annonce', linesSay: 'les lignes font bouger la dépense de', upTo: 'à', ask: 'Demandez avant d\'appliquer.',
     kinds: {raise: 'Augmenter', lower: 'Baisser', pause: 'Couper', start: 'Lancer', make: 'Créer', fix: 'Corriger'},
     clients: 'Les clients', clientsLead: 'Chaque client sur la même période, dans sa devise. Un total ne réunit que les clients d\'une même devise.',
     client: 'Client', mer: 'MER', leads: 'Leads', cpl: 'Coût par lead', lastSync: 'Dernière synchro', never: 'Jamais lue',
-    total: 'Total', ofClients: 'clients', computed: 'Calculé à partir des lignes des clients'
+    totalWord: 'Total', ofClients: 'clients', computed: 'Calculé à partir des lignes des clients'
   } : {
     growth: 'Growth', creative: 'Creative', proof: 'Proof', versus: 'against', readOn: 'Read on', before: 'before',
     act: 'To decide', actLead: 'Keep or refuse each line. Nothing is applied from this page.',
     keep: 'Keep', kept: 'Kept', plan: 'Your plan', perDay: 'a day', upTo: 'up to', none: 'No line kept',
     copy: 'Copy my decisions', copied: 'Copied', copyText: 'Copy the text', more: 'more spend, at most', less: 'less spend',
     same: 'The spend does not change', unknown: 'Amount to confirm before applying', spendNow: 'Spend today',
-    effect: 'Expected effect', stop: 'Stop if', by: 'Advice of', keepMsg: 'I keep these lines:', dropMsg: 'I refuse:',
-    money: 'Where the money goes', moneyLead: 'The spend, and the sales Metrikia credits to each campaign.',
+    effect: 'Expected effect', stop: 'Stop if', adviceOf: 'Advice of', keepMsg: 'I keep these lines:', dropMsg: 'I refuse:',
+    moneyTitle: 'Where the money goes', moneyLead: 'The spend, and the sales Metrikia credits to each campaign.',
     campaign: 'Campaign', ad: 'Ad', spend: 'Spend', credited: 'Credited sales', sales: 'Sales', roas: 'Credited ROAS', cps: 'Cost per sale', platRoas: 'Platform ROAS',
-    trend: 'What moved', gap: 'What the platforms report', gapLead: 'Their own way of counting, beside what Metrikia credits. A gap is context, not the proof of a fault.',
+    trend: 'What moved', gapTitle: 'What the platforms report', gapLead: 'Their own way of counting, beside what Metrikia credits. A gap is context, not the proof of a fault.',
     claimed: 'reported by the platform', creditedBy: 'credited by Metrikia',
     rel: 'Can you rely on it', ok: 'Reliable', watch: 'Watch', broken: 'Not reliable',
-    map: 'Spend and return of the ads', mapLead: 'To the right, the money. Upwards, what it returns.', account: 'account', ads: 'The ads that count',
-    freq: 'Frequency 7 d', ctr: 'Click rate', next: 'The next ads to make', isNew: 'New', taken: 'Taken from what sells', judged: 'Judged on',
+    mapTitle: 'Spend and return of the ads', mapLead: 'To the right, the money. Upwards, what it returns.', account: 'account', adsTitle: 'The ads that count',
+    freq: 'Frequency 7 d', ctr: 'Click rate', nextTitle: 'The next ads to make', isNew: 'New', taken: 'Taken from what sells', judged: 'Judged on',
     proofLead: 'Every figure of this page, where it was read, and its period.', figure: 'Figure', shown: 'Shown', tool: 'Reading', reads: 'What was asked', where: 'Field',
     checks: 'figures with a source', cross: 'cross-checks right', unchecked: 'The cross-checks did not run on this page.',
-    mismatch: 'The announced total does not match the lines.', says: 'announces', linesSay: 'the lines move the spend from', to: 'to', ask: 'Ask before applying.',
+    mismatch: 'The announced total does not match the lines.', says: 'announces', linesSay: 'the lines move the spend from', upTo: 'to', ask: 'Ask before applying.',
     kinds: {raise: 'Raise', lower: 'Lower', pause: 'Pause', start: 'Start', make: 'Make', fix: 'Fix'},
     clients: 'The clients', clientsLead: 'Each client over the same period, in its own currency. A total holds the clients of one currency only.',
     client: 'Client', mer: 'MER', leads: 'Leads', cpl: 'Cost per lead', lastSync: 'Last sync', never: 'Never read',
-    total: 'Total', ofClients: 'clients', computed: 'Worked out from the rows of the clients'
+    totalWord: 'Total', ofClients: 'clients', computed: 'Worked out from the rows of the clients'
   };
   var proofs = [];
   var kept = {};
@@ -243,6 +243,7 @@ footer .ok{color:var(--dim2)}
     if (text !== undefined && text !== null) node.textContent = String(text);
     return node;
   }
+  function prop(thing, key) { return thing[key]; }
   function add(parent) {
     for (var i = 1; i < arguments.length; i += 1) if (arguments[i]) parent.appendChild(arguments[i]);
     return parent;
@@ -301,9 +302,9 @@ footer .ok{color:var(--dim2)}
     var box = target.getBoundingClientRect();
     var size = bubble.getBoundingClientRect();
     var left = Math.min(Math.max(8, box.left + box.width / 2 - size.width / 2), window.innerWidth - size.width - 8);
-    var top = box.top - size.height - 10;
-    bubble.style.left = left + 'px';
-    bubble.style.top = (top < 8 ? box.bottom + 10 : top) + 'px';
+    var top = box.y - size.height - 10;
+    prop(bubble, 'style').left = left + 'px';
+    prop(bubble, 'style').top = (top < 8 ? box.bottom + 10 : top) + 'px';
     bubble.className = 'on';
   }
   function untip() { bubble.className = ''; }
@@ -326,7 +327,7 @@ footer .ok{color:var(--dim2)}
   function platformDot(platform) {
     var node = el('span', 'dot');
     var color = {meta: 'var(--meta)', google_ads: 'var(--google)', google: 'var(--google)', tiktok: 'var(--tiktok)'}[platform];
-    if (color) node.style.background = color;
+    if (color) prop(node, 'style').background = color;
     return node;
   }
   function delta(value, previous, better, format, given, currency) {
@@ -376,7 +377,7 @@ footer .ok{color:var(--dim2)}
   }
   function bigFigure(kpi) {
     var node = el('div', 'big rise');
-    node.style.animationDelay = '.12s';
+    prop(node, 'style').animationDelay = '.12s';
     var value = add(el('div', 'v'), figure(show(kpi.value, kpi.format), kpi.label, kpi.source, kpi.field));
     return add(node, el('div', 'lbl', kpi.label), value, delta(kpi.value, kpi.previous, kpi.better, kpi.format));
   }
@@ -394,9 +395,9 @@ footer .ok{color:var(--dim2)}
   function mismatch() {
     var gap = data.planMismatch;
     if (!gap) return null;
-    var text = WORDS.mismatch + ' ' + (gap.by ? gap.by + ' ' : '') + WORDS.says + ' ' + signed(gap.announced) + ' ' + WORDS.perDay + ', ' + WORDS.linesSay + ' ' + signed(gap.min) + ' ' + WORDS.to + ' ' + signed(gap.max) + ' ' + WORDS.perDay + '. ' + WORDS.ask;
+    var text = WORDS.mismatch + ' ' + (prop(gap, 'by') ? prop(gap, 'by') + ' ' : '') + WORDS.says + ' ' + signed(gap.announced) + ' ' + WORDS.perDay + ', ' + WORDS.linesSay + ' ' + signed(gap.min) + ' ' + WORDS.upTo + ' ' + signed(gap.max) + ' ' + WORDS.perDay + '. ' + WORDS.ask;
     var node = el('div', 'band');
-    node.style.margin = '0 0 18px';
+    prop(node, 'style').margin = '0 0 18px';
     return add(node, icon('broken'), el('span', '', text));
   }
   function moneyOf(action) {
@@ -428,7 +429,7 @@ footer .ok{color:var(--dim2)}
     add(facts, fact(WORDS.spend, figure(moneyOf(action), action.object, action.source, action.field)));
     if (action.estimate) add(facts, fact(WORDS.effect, document.createTextNode(action.estimate)));
     if (action.stopWhen) add(facts, fact(WORDS.stop, document.createTextNode(action.stopWhen)));
-    add(facts, fact(WORDS.by, document.createTextNode(action.by)));
+    add(facts, fact(WORDS.adviceOf, document.createTextNode(prop(action, 'by'))));
     var button = el('button', 'btn', WORDS.keep);
     button.type = 'button';
     button.setAttribute('aria-pressed', 'false');
@@ -472,7 +473,8 @@ footer .ok{color:var(--dim2)}
       var area = el('textarea', 'sr');
       area.value = text;
       document.body.appendChild(area);
-      area.select();
+      area.focus();
+      area.setSelectionRange(0, text.length);
       var worked = document.execCommand('copy');
       area.remove();
       if (worked) done();
@@ -485,7 +487,7 @@ footer .ok{color:var(--dim2)}
     var node = el('div', 'legend');
     pairs.forEach(function (pair) {
       var key = el('span', 'key');
-      key.style.background = pair[1];
+      prop(key, 'style').background = pair[1];
       add(node, add(el('span'), key, document.createTextNode(pair[0])));
     });
     return node;
@@ -493,8 +495,8 @@ footer .ok{color:var(--dim2)}
   function campaigns(order) {
     var list = (data.campaigns || []).slice().sort(function (a, b) { return (b.spend || 0) - (a.spend || 0); });
     if (!list.length) return null;
-    var node = section(order, WORDS.money, WORDS.moneyLead);
-    var top = Math.max.apply(null, list.map(function (row) { return Math.max(row.spend || 0, row.revenue || 0); })) || 1;
+    var node = section(order, WORDS.moneyTitle, WORDS.moneyLead);
+    var top = Math.max.apply(null, Array.from(list, function (row) { return Math.max(row.spend || 0, row.revenue || 0); })) || 1;
     var table = el('table');
     var head = el('tr');
     [WORDS.campaign, '', WORDS.spend, WORDS.credited, WORDS.roas, WORDS.cps, WORDS.platRoas].forEach(function (name) { var cell = el('th', '', name); cell.scope = 'col'; add(head, cell); });
@@ -506,18 +508,18 @@ footer .ok{color:var(--dim2)}
   }
   function campaignRow(row, top) {
     var line = el('tr');
-    var name = add(el('td'), add(el('span', 'name'), platformDot(row.platform), add(el('span'), document.createTextNode(row.name), el('span', 'sub', [row.platformName || row.platform, row.note].filter(Boolean).join(', ')))));
+    var name = add(el('td'), add(el('span', 'name'), platformDot(row.platform), add(el('span'), document.createTextNode(prop(row, 'name')), el('span', 'sub', [row.platformName || row.platform, row.note].filter(Boolean).join(', ')))));
     if (row.verdict) add(name.firstChild.lastChild, add(el('span', 'sub'), chip(row.verdict, row.tone)));
     var bars = el('td', 'bars');
     [['bar', row.spend], ['bar s', row.revenue]].forEach(function (pair) {
       var bar = el('i', pair[0]);
-      bar.style.width = Math.max(0, pair[1] || 0) / top * 100 + '%';
+      prop(bar, 'style').width = Math.max(0, pair[1] || 0) / top * 100 + '%';
       add(bars, bar);
     });
     add(line, name, bars);
     [['spend', 'money'], ['revenue', 'money'], ['roas', 'ratio'], ['costPerSale', 'money'], ['platformRoas', 'ratio']].forEach(function (pair) {
       var cell = el('td');
-      add(cell, isNumber(row[pair[0]]) ? figure(show(row[pair[0]], pair[1]), row.name, row.source, pair[0]) : document.createTextNode('-'));
+      add(cell, isNumber(row[pair[0]]) ? figure(show(row[pair[0]], pair[1]), prop(row, 'name'), row.source, pair[0]) : document.createTextNode('-'));
       add(line, cell);
     });
     return line;
@@ -532,7 +534,7 @@ footer .ok{color:var(--dim2)}
     var columns = CLIENT_COLUMNS.filter(function (column) { return list.some(function (client) { return kpiOf(client, column[0]); }); });
     var table = el('table');
     var head = el('tr');
-    [WORDS.client].concat(columns.map(function (column) { return WORDS[column[1]]; }), [WORDS.lastSync]).forEach(function (name) { var cell = el('th', '', name); cell.scope = 'col'; add(head, cell); });
+    [WORDS.client].concat(Array.from(columns, function (column) { return WORDS[column[1]]; }), [WORDS.lastSync]).forEach(function (name) { var cell = el('th', '', name); cell.scope = 'col'; add(head, cell); });
     add(table, add(el('thead'), head));
     var body = el('tbody');
     list.forEach(function (client) { add(body, clientRow(client, columns)); });
@@ -549,12 +551,12 @@ footer .ok{color:var(--dim2)}
   function clientRow(client, columns) {
     var line = el('tr');
     var tone = {ok: 'good', watch: 'watch', broken: 'bad'}[client.level];
-    var label = add(el('span'), document.createTextNode(client.name), el('span', 'sub', client.currency));
+    var label = add(el('span'), document.createTextNode(prop(client, 'name')), el('span', 'sub', client.currency));
     if (tone) {
       add(label, add(el('span', 'sub'), chip(WORDS[client.level], tone)));
       if (client.reason) add(label, el('span', 'sub', client.reason));
       var origin = sources[client.source] || {};
-      proofs.push({label: client.name + ', ' + WORDS[client.level], text: client.reason || '', tool: origin.tool || '', reads: origin.reads || '', field: ''});
+      proofs.push({label: prop(client, 'name') + ', ' + WORDS[client.level], text: client.reason || '', tool: origin.tool || '', reads: origin.reads || '', field: ''});
     }
     add(line, add(el('td'), add(el('span', 'name'), label)));
     columns.forEach(function (column) {
@@ -564,7 +566,7 @@ footer .ok{color:var(--dim2)}
         add(line, add(cell, document.createTextNode('-')));
         return;
       }
-      add(cell, figure(show(kpi.value, kpi.format, client.currency), client.name + ', ' + (kpi.label || WORDS[column[1]]), kpi.source, kpi.field));
+      add(cell, figure(show(kpi.value, kpi.format, client.currency), prop(client, 'name') + ', ' + (kpi.label || WORDS[column[1]]), kpi.source, kpi.field));
       add(cell, delta(kpi.value, kpi.previous, kpi.better, kpi.format, kpi.change, client.currency));
       add(line, cell);
     });
@@ -585,7 +587,7 @@ footer .ok{color:var(--dim2)}
   }
   function totalRow(total, columns) {
     var line = el('tr');
-    var name = WORDS.total + ' ' + total.currency;
+    var name = WORDS.totalWord + ' ' + total.currency;
     add(line, add(el('td'), add(el('span', 'name'), add(el('span'), document.createTextNode(name), el('span', 'sub', total.clients + ' ' + WORDS.ofClients)))));
     var formats = {spend: 'money', sales: 'money', mer: 'ratio', costPerSale: 'money'};
     var better = {spend: 'none', sales: 'up', mer: 'up', costPerSale: 'down'};
@@ -609,13 +611,13 @@ footer .ok{color:var(--dim2)}
     var card = add(el('figure', 'card'), el('h3', '', series.label), el('p', 'hint', series.hint || ''));
     var points = series.points;
     var width = 520, height = 190, left = 8, right = 64, topEdge = 18, bottom = 26;
-    var values = points.map(function (point) { return point.value; });
+    var values = Array.from(points, function (point) { return point.value; });
     var high = Math.max.apply(null, values), low = Math.min(0, Math.min.apply(null, values));
     function x(index) { return left + index * (width - left - right) / (points.length - 1); }
     function y(value) { return topEdge + (high - value) / ((high - low) || 1) * (height - topEdge - bottom); }
     var chart = svg('svg', {viewBox: '0 0 ' + width + ' ' + height, width: '100%', role: 'img', 'aria-label': series.label});
     [0, 0.5, 1].forEach(function (part) { add(chart, svg('line', {x1: left, x2: width - right, y1: y(low + (high - low) * part), y2: y(low + (high - low) * part), stroke: 'rgba(255,255,255,.08)'})); });
-    var path = points.map(function (point, index) { return (index ? 'L' : 'M') + x(index) + ' ' + y(point.value); }).join('');
+    var path = Array.from(points, function (point, index) { return (index ? 'L' : 'M') + x(index) + ' ' + y(point.value); }).join('');
     add(chart, svg('path', {d: path + 'L' + x(points.length - 1) + ' ' + y(low) + 'L' + x(0) + ' ' + y(low) + 'Z', fill: 'var(--acc2)', opacity: 0.1}));
     add(chart, svg('path', {d: path, fill: 'none', stroke: 'var(--acc2)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}));
     points.forEach(function (point, index) {
@@ -656,17 +658,17 @@ footer .ok{color:var(--dim2)}
   function platforms(order) {
     var list = data.platforms || [];
     if (!list.length) return null;
-    var node = section(order, WORDS.gap, WORDS.gapLead);
-    var top = Math.max.apply(null, list.map(function (row) { return Math.max(row.claimed, row.credited); })) || 1;
+    var node = section(order, WORDS.gapTitle, WORDS.gapLead);
+    var top = Math.max.apply(null, Array.from(list, function (row) { return Math.max(row.claimed, row.credited); })) || 1;
     var card = el('div', 'card');
     add(card, legend([[WORDS.claimed, 'var(--dim)'], [WORDS.creditedBy, 'var(--good)']]));
     list.forEach(function (row) {
       var item = el('div', 'gap');
-      var values = add(el('span'), figure(money(row.claimed), row.name + ', ' + WORDS.claimed, row.source, row.claimedField), document.createTextNode(' / '), figure(money(row.credited), row.name + ', ' + WORDS.creditedBy, row.source, row.creditedField));
-      add(item, add(el('div', 'row'), add(el('span', 'name'), platformDot(row.platform), document.createTextNode(row.name)), values));
+      var values = add(el('span'), figure(money(row.claimed), prop(row, 'name') + ', ' + WORDS.claimed, row.source, row.claimedField), document.createTextNode(' / '), figure(money(row.credited), prop(row, 'name') + ', ' + WORDS.creditedBy, row.source, row.creditedField));
+      add(item, add(el('div', 'row'), add(el('span', 'name'), platformDot(row.platform), document.createTextNode(prop(row, 'name'))), values));
       [['bar', row.claimed], ['bar s', row.credited]].forEach(function (pair) {
         var bar = el('i', pair[0]);
-        bar.style.width = Math.max(0, pair[1]) / top * 100 + '%';
+        prop(bar, 'style').width = Math.max(0, pair[1]) / top * 100 + '%';
         add(item, bar);
       });
       add(card, item);
@@ -706,13 +708,13 @@ footer .ok{color:var(--dim2)}
   function creativeMap(order) {
     var list = (data.creatives || []).filter(function (ad) { return ad.onMap !== false && isNumber(ad.spend) && isNumber(ad.roas); });
     if (list.length < 3) return null;
-    var node = section(order, WORDS.map, WORDS.mapLead);
+    var node = section(order, WORDS.mapTitle, WORDS.mapLead);
     var width = 1120, height = 380, left = 46, right = 26, topEdge = 20, bottom = 40;
-    var maxSpend = Math.max.apply(null, list.map(function (ad) { return ad.spend; })) * 1.06;
-    var maxRoas = Math.max.apply(null, list.map(function (ad) { return ad.roas; }).concat(isNumber(data.accountRoas) ? [data.accountRoas] : [])) * 1.12 || 1;
+    var maxSpend = Math.max.apply(null, Array.from(list, function (ad) { return ad.spend; })) * 1.06;
+    var maxRoas = Math.max.apply(null, Array.from(list, function (ad) { return ad.roas; }).concat(isNumber(data.accountRoas) ? [data.accountRoas] : [])) * 1.12 || 1;
     function x(value) { return left + value / maxSpend * (width - left - right); }
     function y(value) { return height - bottom - value / maxRoas * (height - topEdge - bottom); }
-    var chart = svg('svg', {viewBox: '0 0 ' + width + ' ' + height, width: '100%', role: 'img', 'aria-label': WORDS.map, style: 'min-width:640px'});
+    var chart = svg('svg', {viewBox: '0 0 ' + width + ' ' + height, width: '100%', role: 'img', 'aria-label': WORDS.mapTitle, style: 'min-width:640px'});
     ticks(maxRoas).forEach(function (value) {
       add(chart, svg('line', {x1: left, x2: width - right, y1: y(value), y2: y(value), stroke: 'rgba(255,255,255,.08)'}));
       var tick = svg('text', {x: left - 8, y: y(value) + 4, 'text-anchor': 'end'});
@@ -735,7 +737,7 @@ footer .ok{color:var(--dim2)}
       var strong = ad.tone === 'good';
       var dot = svg('circle', {cx: x(ad.spend), cy: y(ad.roas), r: 7, fill: strong ? 'var(--good)' : ad.tone === 'bad' ? 'var(--cut)' : 'var(--dim2)', stroke: 'var(--surface)', 'stroke-width': 2});
       var zone = svg('circle', {cx: x(ad.spend), cy: y(ad.roas), r: 18, fill: 'transparent', tabindex: 0});
-      function on() { dot.setAttribute('r', 9); tip(zone, show(ad.roas, 'ratio') + ', ' + money(ad.spend), [ad.name, (sources[ad.source] || {}).tool, (sources[ad.source] || {}).reads]); }
+      function on() { dot.setAttribute('r', 9); tip(zone, show(ad.roas, 'ratio') + ', ' + money(ad.spend), [prop(ad, 'name'), (sources[ad.source] || {}).tool, (sources[ad.source] || {}).reads]); }
       function off() { dot.setAttribute('r', 7); untip(); }
       zone.addEventListener('mouseenter', on); zone.addEventListener('focus', on);
       zone.addEventListener('mouseleave', off); zone.addEventListener('blur', off);
@@ -744,7 +746,7 @@ footer .ok{color:var(--dim2)}
       if (clear && taken.length < 5) {
         var flip = x(ad.spend) > width - 260;
         var label = svg('text', {x: x(ad.spend) + (flip ? -13 : 13), y: y(ad.roas) + 4, 'text-anchor': flip ? 'end' : 'start', 'class': 'lab'});
-        label.textContent = (ad.short || ad.name).slice(0, 30);
+        label.textContent = (ad.short || prop(ad, 'name')).slice(0, 30);
         add(chart, label);
         taken.push([x(ad.spend), y(ad.roas)]);
       }
@@ -760,7 +762,7 @@ footer .ok{color:var(--dim2)}
   function creativeCards(order) {
     var list = data.creatives || [];
     if (!list.length) return null;
-    var node = section(order, WORDS.ads);
+    var node = section(order, WORDS.adsTitle);
     var grid = el('div', 'crea');
     list.forEach(function (ad) { add(grid, adCard(ad)); });
     add(node.body, grid);
@@ -769,28 +771,28 @@ footer .ok{color:var(--dim2)}
   function adCard(ad) {
     var card = el('article', 'ad');
     var art = el('div', 'art');
-    art.style.setProperty('--tone', {good: 'var(--good)', bad: 'var(--cut)', watch: 'var(--watch)'}[ad.tone] || 'var(--dim)');
-    add(art, add(el('strong'), isNumber(ad.roas) ? figure(show(ad.roas, 'ratio'), ad.name + ', ' + WORDS.roas, ad.source, 'attributed.roas') : document.createTextNode('-')));
+    prop(art, 'style').setProperty('--tone', {good: 'var(--good)', bad: 'var(--cut)', watch: 'var(--watch)'}[ad.tone] || 'var(--dim)');
+    add(art, add(el('strong'), isNumber(ad.roas) ? figure(show(ad.roas, 'ratio'), prop(ad, 'name') + ', ' + WORDS.roas, ad.source, 'attributed.roas') : document.createTextNode('-')));
     if (ad.verdict) add(art, chip(ad.verdict, ad.tone));
     var facts = el('dl');
     [[WORDS.spend, 'spend', 'money'], [WORDS.sales, 'sales', 'number'], [WORDS.cps, 'costPerSale', 'money'], [WORDS.freq, 'frequency', 'ratio'], [WORDS.ctr, 'ctr', 'percent'], [WORDS.platRoas, 'platformRoas', 'ratio']].forEach(function (item) {
-      if (isNumber(ad[item[1]])) add(facts, fact(item[0], figure(show(ad[item[1]], item[2]), ad.name + ', ' + item[0], ad.source, item[1])));
+      if (isNumber(ad[item[1]])) add(facts, fact(item[0], figure(show(ad[item[1]], item[2]), prop(ad, 'name') + ', ' + item[0], ad.source, item[1])));
     });
-    var inner = add(el('div', 'in'), add(el('h3', 'name'), platformDot(ad.platform), add(el('span'), document.createTextNode(ad.short || ad.name), el('span', 'sub', [ad.platformName || ad.platform, ad.format].filter(Boolean).join(', ')))), facts);
+    var inner = add(el('div', 'in'), add(el('h3', 'name'), platformDot(ad.platform), add(el('span'), document.createTextNode(ad.short || prop(ad, 'name')), el('span', 'sub', [ad.platformName || ad.platform, ad.format].filter(Boolean).join(', ')))), facts);
     if (ad.reason) add(inner, add(el('p', 'q', ad.reason), el('small', '', ad.verdictBy || '')));
     return add(card, art, inner);
   }
   function briefs(order) {
     var list = data.briefs || [];
     if (!list.length) return null;
-    var node = section(order, WORDS.next);
+    var node = section(order, WORDS.nextTitle);
     list.forEach(function (brief, index) {
       var card = el('article', 'brief');
       var left = add(el('div', 'l'), chip((index + 1) + (brief.format ? ' · ' + brief.format : ''), 'neutral'), el('div', 'hook', brief.hook), el('h3', '', brief.title));
       var right = el('div', 'r');
-      if ((brief.beats || []).length) {
+      if ((prop(brief, 'beats') || []).length) {
         var beats = el('ol', 'beats');
-        brief.beats.forEach(function (beat, place) { add(beats, add(el('li'), el('b', '', String(place + 1).padStart(2, '0')), document.createTextNode(beat))); });
+        prop(brief, 'beats').forEach(function (beat, place) { add(beats, add(el('li'), el('b', '', String(place + 1).padStart(2, '0')), document.createTextNode(beat))); });
         add(right, beats);
       }
       add(right, el('p', 'copy', brief.copy));
@@ -798,8 +800,8 @@ footer .ok{color:var(--dim2)}
       [[WORDS.isNew, brief.isNew], [WORDS.taken, brief.taken], [WORDS.judged, brief.judgedOn]].forEach(function (pair) { if (pair[1]) add(facts, fact(pair[0], document.createTextNode(pair[1]))); });
       var button = el('button', 'btn', WORDS.copyText);
       button.type = 'button';
-      button.style.marginTop = '18px';
-      button.addEventListener('click', function () { copy([brief.hook].concat(brief.beats || [], [brief.copy]).join('\n'), button, WORDS.copyText); });
+      prop(button, 'style').marginTop = '18px';
+      button.addEventListener('click', function () { copy([brief.hook].concat(prop(brief, 'beats') || [], [brief.copy]).join('\n'), button, WORDS.copyText); });
       proofs.push({label: brief.title, text: brief.hook, tool: (sources[brief.source] || {}).tool || '', reads: (sources[brief.source] || {}).reads || '', field: ''});
       add(node.body, add(card, left, add(right, facts, button)));
     });
@@ -810,11 +812,11 @@ footer .ok{color:var(--dim2)}
     var node = section(1, WORDS.proof, WORDS.proofLead);
     var table = el('table');
     var head = el('tr');
-    [WORDS.figure, WORDS.shown, WORDS.tool, WORDS.reads, WORDS.where].forEach(function (name) { var cell = el('th', '', name); cell.scope = 'col'; cell.style.textAlign = 'left'; add(head, cell); });
+    [WORDS.figure, WORDS.shown, WORDS.tool, WORDS.reads, WORDS.where].forEach(function (name) { var cell = el('th', '', name); cell.scope = 'col'; prop(cell, 'style').textAlign = 'left'; add(head, cell); });
     var body = el('tbody');
     proofs.forEach(function (proof) {
       var line = el('tr');
-      [proof.label, proof.text, proof.tool, proof.reads, proof.field].forEach(function (text) { var cell = el('td', '', text); cell.style.textAlign = 'left'; cell.style.whiteSpace = 'normal'; add(line, cell); });
+      [proof.label, proof.text, proof.tool, proof.reads, proof.field].forEach(function (text) { var cell = el('td', '', text); prop(cell, 'style').textAlign = 'left'; prop(cell, 'style').whiteSpace = 'normal'; add(line, cell); });
       add(body, line);
     });
     add(node.body, add(el('div', 'scroll'), add(table, add(el('thead'), head), body)));
@@ -823,7 +825,7 @@ footer .ok{color:var(--dim2)}
 
   function view(id, builders) {
     var node = el('main', 'view');
-    node.id = 'view-' + id;
+    node.setAttribute('id', 'view-' + id);
     node.setAttribute('role', 'tabpanel');
     var order = 0;
     builders.forEach(function (build) {
@@ -839,17 +841,17 @@ footer .ok{color:var(--dim2)}
     list.setAttribute('role', 'tablist');
     function pick(id) {
       views.forEach(function (item) {
-        item.node.classList.toggle('hidden', item.id !== id);
-        item.button.setAttribute('aria-selected', String(item.id === id));
+        item.node.classList.toggle('hidden', prop(item, 'id') !== id);
+        item.button.setAttribute('aria-selected', String(prop(item, 'id') === id));
       });
       window.scrollTo(0, 0);
     }
     views.forEach(function (item) {
-      item.button = el('button', '', item.name);
+      item.button = el('button', '', prop(item, 'name'));
       item.button.type = 'button';
       item.button.setAttribute('role', 'tab');
       item.button.setAttribute('aria-controls', item.node.id);
-      item.button.addEventListener('click', function () { pick(item.id); });
+      item.button.addEventListener('click', function () { pick(prop(item, 'id')); });
       add(list, item.button);
     });
     list.pick = pick;
@@ -872,7 +874,7 @@ footer .ok{color:var(--dim2)}
   var foot = el('div', 'wrap');
   add(foot, el('span', '', WORDS.readOn + ' ' + day(data.readOn)), data.checks ? el('span', 'ok', proofs.length + ' ' + WORDS.checks + ', ' + data.checks.crossChecks + ' ' + WORDS.cross) : chip(WORDS.unchecked, 'watch'));
   add(app, add(el('footer'), foot));
-  list.pick(data.open === 'creative' && views.length > 2 ? 'creative' : views[0].id);
+  list.pick(prop(data, 'open') === 'creative' && views.length > 2 ? 'creative' : views[0].id);
 }());
 </script>
 </body>

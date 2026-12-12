@@ -413,6 +413,12 @@ WEB_ADDRESS = re.compile(r"https?://|\bwww\.|[\w.+-]+@[\w-]+\.\w+|\b(?:claude\.a
 APP_COMMAND = re.compile(r"`/[a-z][a-z-]*`")
 CONNECT_STEPS = re.compile(r"custom connector|Customize|\b[Ii]nstall|\b[Dd]ownload")
 VARIABLE = re.compile(r"\$\{|\$[A-Za-z_]")
+TOP_LEVEL_DOMAINS = {
+    line.strip().lower()
+    for line in Path(__file__).with_name("top-level-domains.txt").read_text(encoding="utf-8").splitlines()
+    if line.strip() and not line.startswith("#")
+}
+DOTTED_WORD = re.compile(r"(?<![\w/@-])[A-Za-z0-9_$-]+\.([A-Za-z]{2,})(?![\w-])")
 
 
 def plugin_files() -> list[Path]:
@@ -422,6 +428,11 @@ def plugin_files() -> list[Path]:
 def reviewed_pages() -> list[Path]:
     """The pages the directory reads as instructions: every page of the plugin but the one written for people."""
     return sorted(path for path in PLUGIN.rglob("*.md") if path != PLUGIN_PAGE)
+
+
+def words_read_as_a_domain(text: str) -> list[str]:
+    """The words the directory reads as a bare domain: a name, a dot, then a real top-level domain, outside a path."""
+    return sorted({match.group(0) for match in DOTTED_WORD.finditer(text) if match.group(1).lower() in TOP_LEVEL_DOMAINS})
 
 
 def prose(text: str) -> str:
@@ -520,6 +531,12 @@ class DirectoryTest(unittest.TestCase):
             with self.subTest(name_of(page)):
                 self.assertNotRegex(text, APP_COMMAND)
                 self.assertNotRegex(prose(text), CONNECT_STEPS)
+
+    def test_only_the_plugin_page_holds_a_word_read_as_a_domain(self) -> None:
+        self.assertEqual(["errors.md", "row.name"], words_read_as_a_domain("read `errors.md`, then row.name of references/errors.md"))
+        for page in reviewed_pages():
+            with self.subTest(name_of(page)):
+                self.assertEqual([], words_read_as_a_domain(read(page)))
 
     def test_only_the_plugin_page_holds_a_variable(self) -> None:
         for page in reviewed_pages():
