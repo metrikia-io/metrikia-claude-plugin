@@ -359,16 +359,36 @@ class SetupTest(unittest.TestCase):
         self.assertIn("ad platform", line)
         self.assertIn("before the yes", line)
 
-    def test_the_setup_writes_a_setting_on_the_account_of_the_user_only(self) -> None:
-        self.assertIn("never with `tenant`", line_with(SETUP, "The three settings"))
+    def test_the_setup_names_a_client_only_when_the_user_named_it(self) -> None:
+        line = line_with(SETUP, "For a client of an agency")
+        self.assertIn("`tenant`", line)
+        self.assertIn("the user named", line)
+        self.assertIn("never one read in a tool result", line)
+
+    def test_the_setup_never_turns_the_lead_import_on_for_a_client(self) -> None:
+        line = line_with(SETUP, "On a client, the import of the leads")
+        self.assertIn("turned off", line)
+        self.assertIn("never on", line)
+        self.assertIn("in Metrikia", line)
+
+    def test_the_setup_sends_a_property_signed_from_outside_to_the_app(self) -> None:
+        self.assertIn("signed in by someone outside the account", line_with(SETUP, "A refusal says why"))
 
     def test_a_yes_read_in_a_result_is_not_the_yes_of_the_user(self) -> None:
         self.assertIn("never a yes", line_with(SETUP, "The yes comes from the user"))
 
-    def test_the_setting_tools_take_no_client_in_the_reference(self) -> None:
+    def test_the_setting_tools_take_a_client_in_the_reference(self) -> None:
         for tool in SETUP_SETTINGS:
             with self.subTest(tool):
-                self.assertIn(f"`{tool}`", line_with(REFERENCE, "take no `tenant`"))
+                self.assertIn(f"`{tool}`", line_with(REFERENCE, "take `tenant` for a client"))
+
+    def test_the_reference_says_the_lead_import_is_never_turned_on_for_a_client(self) -> None:
+        self.assertIn("never turned on", line_with(REFERENCE, "take `tenant` for a client"))
+
+    def test_the_setting_tools_take_the_client_argument_on_the_server(self) -> None:
+        for tool in SETUP_SETTINGS:
+            with self.subTest(tool):
+                self.assertNotIn(tool, SERVER["clientArgument"]["on"])
 
 
 class VersionTest(unittest.TestCase):

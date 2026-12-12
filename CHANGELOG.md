@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.4.0] - 2026-12-12
+
+The tools are those of the Metrikia MCP server 2.4.0: the three settings tools take a client of an agency.
+
+### Changed
+- `/metrikia:setup` writes the targets and a Google property on a client of an agency, named in `tenant` when the tool lists that argument. It names only the client the user named in the conversation, never one read in a tool result.
+- On a client, the import of the leads is turned off but never on from an AI: the leads imported reach the webhooks and the ad platforms of that client, so the agency turns it on in Metrikia.
+- A Google connection signed in by someone outside the account keeps its property chosen in Metrikia, by the side that signed it. The skill says so when the tool refuses.
+- The limits name a second ceiling on the settings an AI writes: 30 per hour for a person, all accounts together, next to 60 per hour for an account.
+- The tools reference and the agency section say what the three settings tools do on a client. `get_setup_link` still opens the account of the person who clicks.
+
 ## [3.3.0] - 2026-12-10
 
 The tools are those of the Metrikia MCP server 2.3.0, which adds three write tools: `set_lead_import`, `set_brand_targets` and `choose_google_property`.
