@@ -1,6 +1,6 @@
 # Working method
 
-How every Metrikia skill and sub-agent works. A skill says what to ask and what to deliver, this page says the rest.
+How every Metrikia skill works, and the two agents of this plugin with them. A skill says what to ask and what to deliver, this page says the rest.
 
 Answer in the language of the user. The period is the one the user names, otherwise the last 30 days, ending yesterday.
 
@@ -18,7 +18,7 @@ This page holds no threshold, benchmark or rule of thumb on purpose. The agents 
 1. The agent the skill names is in the tool list: ask it. It starts from its field and reads the whole account, so one agent per run is usually enough.
 2. It is not listed and another agent is: ask that one.
 3. No agent is listed: work with the read tools and say what is missing. `ask_assistant` then answers from the help content and reads no figure, so keep it for how-to questions.
-4. No Metrikia tool is listed at all: the account is not connected. Say how to connect it, as `errors.md` gives it, and stop there. Announce no agent, no figure and no advice.
+4. No Metrikia tool is listed at all: the account is not connected. Say it, as `errors.md` gives it, and stop there. Announce no agent, no figure and no advice.
 
 An agent that is not listed is not open to this account or to this user. Never call it, offer it or name it.
 

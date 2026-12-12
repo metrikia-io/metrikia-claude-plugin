@@ -9,7 +9,7 @@ Can I decide on these figures: what is reliable, what is read with care, what is
 
 First read `references/working-method.md`, in the folder of this skill. Every Metrikia skill holds the same page: once per session is enough. Answer in the language of the user. Period: the one the user names, otherwise the last 30 days, ending yesterday.
 
-Three rules hold even without that page: every call on a period carries the same first and last day, the figures of an agent stay as written, and the user decides line by line. No Metrikia tool is listed: the account is not connected (`/mcp` in Claude Code, Customize then Connectors on claude.ai), give no figure and no advice of your own. `references/errors.md` has the steps, and what to do when a call is refused or empty.
+Three rules hold even without that page: every call on a period carries the same first and last day, the figures of an agent stay as written, and the user decides line by line. No Metrikia tool is listed: the account is not connected, say it and give no figure and no advice of your own. `references/errors.md` says what to do when a call is refused or empty.
 
 ## Read
 
@@ -26,7 +26,7 @@ A drop has a day: ask the user what changed on their side that day, and send the
 
 ## Without an agent
 
-Add `get_ads_performance`: `totals.attributed` next to `totals.allSources`, the rows with `linked` false, and for a lead account the leads of the platform next to the `crm` block. Add `get_site_tags`: the `status` of `metrikiaPixel` in the Tag Manager container of the site, its `duplicated` flag and the `duplicatedIds` of `meta` and `google` (`available` false: the account reads no container). Add `get_tracking_health` on the same days: its `verdict` for the pixel, each platform and its conversion API, and the payments tied to a visit, then `untrackedAdSpend`, the ads that spend while their sales cannot reach them, each with its fix. Say what can be read: a late source, the reason of a `null`, duplicates set aside, an account that sells while no sale is credited, the two counts of each platform, how the container loads the pixel, the verdict of the tracking and the spend its sales cannot reach. The visits the pixel saw, by source, are in `get_site_funnel`. Say what cannot be read here: the share of sales without a tracked visit. `ask_assistant` tells how to check the installation.
+Add `get_ads_performance`: `totals.attributed` next to `totals.allSources`, the rows with `linked` false, and for a lead account the leads of the platform next to the `crm` block. Add `get_site_tags`: the `status` of `metrikiaPixel` in the Tag Manager container of the site, its `duplicated` flag and the `duplicatedIds` of `meta` and `google` (`available` false: the account reads no container). Add `get_tracking_health` on the same days: its `verdict` for the pixel, each platform and its conversion API, and the payments tied to a visit, then `untrackedAdSpend`, the ads that spend while their sales cannot reach them, each with its fix. Say what can be read: a late source, the reason of a `null`, duplicates set aside, an account that sells while no sale is credited, the two counts of each platform, how the container loads the pixel, the verdict of the tracking and the spend its sales cannot reach. The visits the pixel saw, by source, are in `get_site_funnel`. Say what cannot be read here: the share of sales without a tracked visit. `ask_assistant` tells how to check that the pixel is in place.
 
 ## Deliver
 

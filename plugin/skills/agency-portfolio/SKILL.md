@@ -9,11 +9,11 @@ The clients of an agency on one screen: how each one does, which ones need the a
 
 First read `references/working-method.md`, in the folder of this skill. Every Metrikia skill holds the same page: once per session is enough. Answer in the language of the user. Period: the one the user names, otherwise the 7 days that end yesterday, against the 7 days before.
 
-Three rules hold even without that page: every call on a period carries the same first and last day, the figures of an agent stay as written, and the user decides line by line. No Metrikia tool is listed: the account is not connected (`/mcp` in Claude Code, Customize then Connectors on claude.ai), give no figure and no advice of your own. `references/errors.md` has the steps, and what to do when a call is refused or empty.
+Three rules hold even without that page: every call on a period carries the same first and last day, the figures of an agent stay as written, and the user decides line by line. No Metrikia tool is listed: the account is not connected, say it and give no figure and no advice of your own. `references/errors.md` says what to do when a call is refused or empty.
 
 ## The clients
 
-1. No `list_clients` in the tool list, or it returns no client: this connection opens no client account. Say it, give the agency mode guide (https://metrikia.io/en/guides/agency-mode-follow-client-accounts, in French https://metrikia.io/guides/mode-agence-suivre-comptes-clients), and stop there. The clients open to an owner or an admin of an agency, with two-factor authentication on, through an AI connected from the agency's account with the code of the authenticator app, for 7 days.
+1. No `list_clients` in the tool list, or it returns no client: this connection opens no client account. Say it, name the agency mode guide of the Metrikia help center, and stop there. The clients open to an owner or an admin of an agency, with two-factor authentication on, through an AI connected from the agency's account with the code of the authenticator app, for 7 days.
 2. `list_clients` gives the slug, the name and the id of each client, 50 at most, by name. Past 50, or for some clients only, pass part of a name in `query`. The user names clients: read those only.
 3. Every call on a client names it in `tenant`, by its slug. One call reads one client and nothing is kept: a call without `tenant` reads the agency's own account.
 4. A result that opens with "Metrikia team access" comes from the Metrikia team: show that line word for word, and read only the clients the user names, never every account.

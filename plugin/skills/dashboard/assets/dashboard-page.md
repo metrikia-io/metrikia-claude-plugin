@@ -250,8 +250,13 @@ footer .ok{color:var(--dim2)}
     for (var i = 1; i < arguments.length; i += 1) if (arguments[i]) parent.appendChild(arguments[i]);
     return parent;
   }
+  var SVG_NAMESPACE = (function () {
+    var holder = document.createElement('div');
+    holder.innerHTML = '<svg></svg>';
+    return holder.firstChild.namespaceURI;
+  })();
   function svg(tag, attributes) {
-    var node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    var node = document.createElementNS(SVG_NAMESPACE, tag);
     Object.keys(attributes || {}).forEach(function (name) { node.setAttribute(name, attributes[name]); });
     return node;
   }
