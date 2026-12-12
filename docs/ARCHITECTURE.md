@@ -121,7 +121,7 @@ They read the same files. A sub-agent opens the skill closest to its work and re
 
 ## Extending
 
-- **The dashboard**: the page is the HTML inside the fence of `plugin/skills/dashboard/assets/dashboard-page.md`. Claude puts the data in it and works out the fields `data-format.md` names. No program checks it: the page says that its cross-checks did not run.
+- **The dashboard**: the page is the HTML inside the fence of `plugin/skills/dashboard/assets/dashboard-page.md`. Claude puts the data in it and works out the fields `data-format.md` names. No program checks it: the page says that its cross-checks did not run. The page wears the colours of Metrikia and draws its cube itself: it fetches no font and no image.
 - **A skill**: add `plugin/skills/<name>/SKILL.md`, then run `./scripts/sync-references.sh`. Its description says when to use it. Its body points to `references/working-method.md` and `references/errors.md`, and holds one question, the reads it needs, the way to work without an agent and what to deliver. List it in `plugin/README.md` and in the skills guide, then run `python3 -m unittest discover -s tests/skills`: it refuses a tool the server does not list and a skill listed nowhere.
 - **An agency skill**: it finds the clients with `list_clients`, names one in `tenant` on every call, counts its calls against the limits of the server before it starts, and asks an agent of a client only on request, since the client pays for it.
 - **A shared page**: edit it in `plugin/references/`, then run the same script. `--check` refuses a copy that differs.

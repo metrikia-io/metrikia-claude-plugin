@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.5.0] - 2026-12-12
+
+The dashboard page wears the look of Metrikia, and the manifest names the icon of the listing. The tools are still those of the Metrikia MCP server 2.4.0.
+
+### Changed
+- `/metrikia:dashboard`: the page takes the colours of Metrikia (blue-black ground, orange accent, teal for the sales Metrikia credits), its cube beside the name, rounded cards, and pill buttons and labels. The data it takes and the text it shows are the same.
+- The grey of the small labels is one step lighter than on the Metrikia site, to stay readable at that size.
+
+### Added
+- `plugin.json` names the icon of the listing under `icon`, the key the directory of Claude reads.
+- The skills tests refuse a dashboard page back in its former colours, and a manifest whose icon is not the file of the plugin.
+
 ## [3.4.1] - 2026-12-12
 
 The pages the directory of Claude reads as instructions hold no step to connect the plugin, no command of an app, no web address and no variable. The plugin page keeps them. The tools are still those of the Metrikia MCP server 2.4.0.
