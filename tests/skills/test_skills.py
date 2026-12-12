@@ -438,9 +438,12 @@ LET_THROUGH = {
     for line in Path(__file__).with_name("words-the-directory-let-through.txt").read_text(encoding="utf-8").splitlines()
     if line.strip() and not line.startswith("#")
 }
+# The launchers and installers the pre-submission checklist of the directory names, then the other common ones.
 INSTALLERS = (
-    "npm", "npx", "pnpm", "yarn", "pip", "pip3", "pipx", "brew", "apt", "yum", "dnf", "pacman", "conda", "poetry",
-    "cargo", "gem", "bun", "deno", "composer", "nuget", "choco", "winget", "scoop", "curl", "wget", "sudo", "chmod",
+    "npx", "bunx", "pnpm", "yarn", "uvx", "pipx", "uv", "npm", "bun", "deno", "pip", "brew", "git clone",
+    "node_modules", "npmrc", "bunfig",
+    "pip3", "apt", "yum", "dnf", "pacman", "conda", "poetry", "cargo", "gem", "composer", "nuget", "choco", "winget",
+    "scoop", "curl", "wget", "sudo", "chmod",
 )
 INSTALLER = re.compile(r"(?<![A-Za-z0-9])(?:" + "|".join(INSTALLERS) + r")(?![A-Za-z0-9])", re.IGNORECASE)
 
@@ -597,7 +600,7 @@ class DirectoryTest(unittest.TestCase):
         self.assertEqual([], words_the_directory_never_read(read(DASHBOARD_PAGE)))
 
     def test_only_the_plugin_page_names_a_package_manager_or_an_installer(self) -> None:
-        self.assertEqual(["pip", "npm", "Curl"], INSTALLER.findall(".pip{width:8px} then npm or Curl, never a pipeline"))
+        self.assertEqual(["pip", "npm", "Curl", "uv"], INSTALLER.findall(".pip{width:8px} then npm or Curl, uv run, never a pipeline"))
         for path in checked_files():
             if path == PLUGIN_PAGE:
                 continue
