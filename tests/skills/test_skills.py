@@ -419,6 +419,7 @@ TOP_LEVEL_DOMAINS = {
     if line.strip() and not line.startswith("#")
 }
 DOTTED_WORD = re.compile(r"(?<![\w/@-])[A-Za-z0-9_$-]+\.([A-Za-z]{2,})(?![\w-])")
+BARE_DOT_WORD = re.compile(r"(?<![\w/@$-])\.([A-Za-z]{2,})(?![\w-])")
 HOOK_NAMES = (
     "SessionStart", "Setup", "UserPromptSubmit", "UserPromptExpansion", "PreSkillShellCommand", "PreToolUse",
     "PermissionRequest", "PermissionDenied", "PostToolUse", "PostToolUseFailure", "PostToolBatch", "Notification",
@@ -448,8 +449,21 @@ def checked_files() -> list[Path]:
 
 
 def words_read_as_a_domain(text: str) -> list[str]:
-    """The words the directory reads as a bare domain: a name, a dot, then a real top-level domain, outside a path."""
-    return sorted({match.group(0) for match in DOTTED_WORD.finditer(text) if match.group(1).lower() in TOP_LEVEL_DOMAINS})
+    """The words the directory reads as a bare domain: a name, a dot, then a real top-level domain, outside a path.
+
+    Every name of a chain is tried, not only its first two: in `item.node.id` the word is `node.id`.
+    """
+    found = set()
+    for start in range(len(text)):
+        match = DOTTED_WORD.match(text, start)
+        if match and match.group(1).lower() in TOP_LEVEL_DOMAINS:
+            found.add(match.group(0))
+    return sorted(found)
+
+
+def domain_endings_after_a_bare_dot(text: str) -> list[str]:
+    """A dot then a real top-level domain with no name before it: a style rule, or a property read on a result."""
+    return sorted({match.group(0) for match in BARE_DOT_WORD.finditer(text) if match.group(1).lower() in TOP_LEVEL_DOMAINS})
 
 
 def prose(text: str) -> str:
@@ -551,9 +565,16 @@ class DirectoryTest(unittest.TestCase):
 
     def test_only_the_plugin_page_holds_a_word_read_as_a_domain(self) -> None:
         self.assertEqual(["errors.md", "row.name"], words_read_as_a_domain("read `errors.md`, then row.name of references/errors.md"))
+        self.assertEqual(["node.id"], words_read_as_a_domain("item.node.id of skills/setup/SKILL.md"))
         for page in reviewed_pages():
             with self.subTest(name_of(page)):
                 self.assertEqual([], words_read_as_a_domain(read(page)))
+
+    def test_only_the_plugin_page_holds_a_domain_ending_after_a_bare_dot(self) -> None:
+        self.assertEqual([".band", ".id", ".map"], domain_endings_after_a_bare_dot(".band{gap:4px} views[0].id rows().map(line) 0.5 references/errors.md"))
+        for page in reviewed_pages():
+            with self.subTest(name_of(page)):
+                self.assertEqual([], domain_endings_after_a_bare_dot(read(page)))
 
     def test_only_the_plugin_page_holds_a_variable(self) -> None:
         for page in reviewed_pages():
