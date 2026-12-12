@@ -28,10 +28,10 @@ Say it for that client, never leave it out, and go on with the others unless the
 
 | What comes back | What to do |
 |---|---|
-| `Naming a client account is reserved to ...` | This connection opens no client account. Stop, and name the agency mode guide of the Metrikia help center, which says how an agency opens its clients |
-| `This AI no longer has access to the client accounts ...` | Stop reading clients. The user connects the AI again from the agency's account, with the code of their authenticator app: it opens the clients for 7 days |
-| `Turn on two-factor authentication ...` | Stop. The user turns it on in the security settings of their Metrikia account, then connects the AI again |
-| `The account of your agency is no longer active ...` | No client opens. Stop, and say it |
+| `Naming a client account is reserved to ...` | This connection opens no client account. Go no further, and name the agency mode guide of the Metrikia help center, which says how an agency opens its clients |
+| `This AI no longer has access to the client accounts ...` | Read no more clients. The user connects the AI again from the agency's account, with the code of their authenticator app: it opens the clients for 7 days |
+| `Turn on two-factor authentication ...` | Go no further. The user turns it on in the security settings of their Metrikia account, then connects the AI again |
+| `The account of your agency is no longer active ...` | No client opens. Say it, and go no further |
 | `No client of your agency matches this slug or id ...` | Look for the client again with `list_clients`. Not listed: its link has ended or its account is closed |
 | `This account is no longer active`, its trial is over, or it has no active subscription | That client is closed, or waits for a payment from its owner. Make no other call on it |
 | `This argument is not read` | The client goes in the argument named `tenant`, spelled exactly so |

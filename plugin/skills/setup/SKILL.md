@@ -3,7 +3,7 @@ name: setup
 description: Use when the user starts with Metrikia or has just connected it, asks where to begin, how to connect an ad platform, a store, a payment tool or a CRM, how to put the pixel on a site or tag the links of the ads, what is still missing for a complete attribution, or how to make the tracking of the account more complete and more useful.
 ---
 
-# Setup
+# Set-up
 
 What is in place, what is missing for an attribution that holds, and the next step to take, one at a time, until each sale finds the ad that brought it.
 

@@ -419,6 +419,18 @@ TOP_LEVEL_DOMAINS = {
     if line.strip() and not line.startswith("#")
 }
 DOTTED_WORD = re.compile(r"(?<![\w/@-])[A-Za-z0-9_$-]+\.([A-Za-z]{2,})(?![\w-])")
+HOOK_NAMES = (
+    "SessionStart", "Setup", "UserPromptSubmit", "UserPromptExpansion", "PreSkillShellCommand", "PreToolUse",
+    "PermissionRequest", "PermissionDenied", "PostToolUse", "PostToolUseFailure", "PostToolBatch", "Notification",
+    "MessageDisplay", "SubagentStart", "SubagentStop", "TaskCreated", "TaskCompleted", "Stop", "StopFailure",
+    "Interrupt", "TeammateIdle", "InstructionsLoaded", "ConfigChange", "CwdChanged", "DirectoryAdded", "FileChanged",
+    "WorktreeCreate", "WorktreeRemove", "PreCompact", "PostCompact", "PreModelSwitch", "PostModelSwitch",
+    "Elicitation", "ElicitationResult", "SessionEnd",
+)
+HOOK_NAME = re.compile(r"(?<![\w-])(?:" + "|".join(HOOK_NAMES) + r")(?![\w-])")
+COMMAND_OPTION = re.compile(r"(?<![\w-])--[A-Za-z]")
+CHARACTER_CODE = re.compile(r"&#\w+;|\\u[0-9A-Fa-f]{4}|\\x[0-9A-Fa-f]{2}")
+AGENT_START = re.compile(r"\b(?:another|a new|a second) (?:AI )?agent\b|\bsub-?agents?\b")
 
 
 def plugin_files() -> list[Path]:
@@ -428,6 +440,11 @@ def plugin_files() -> list[Path]:
 def reviewed_pages() -> list[Path]:
     """The pages the directory reads as instructions: every page of the plugin but the one written for people."""
     return sorted(path for path in PLUGIN.rglob("*.md") if path != PLUGIN_PAGE)
+
+
+def checked_files() -> list[Path]:
+    """Every file of the plugin the directory reads as text, the page written for people included."""
+    return [path for path in plugin_files() if path.suffix != ".png"]
 
 
 def words_read_as_a_domain(text: str) -> list[str]:
@@ -542,6 +559,29 @@ class DirectoryTest(unittest.TestCase):
         for page in reviewed_pages():
             with self.subTest(name_of(page)):
                 self.assertNotRegex(read(page), VARIABLE)
+
+    def test_no_file_holds_the_name_of_a_hook(self) -> None:
+        self.assertEqual(["Stop", "Setup"], HOOK_NAME.findall("Stop there. Setup done, then stop and set-up"))
+        for path in checked_files():
+            with self.subTest(name_of(path)):
+                self.assertEqual([], HOOK_NAME.findall(read(path)))
+
+    def test_no_file_holds_an_option_of_a_command(self) -> None:
+        self.assertEqual(2, len(COMMAND_OPTION.findall("var(--ink) and --force, never a-b--c")))
+        for path in checked_files():
+            with self.subTest(name_of(path)):
+                self.assertEqual([], COMMAND_OPTION.findall(read(path)))
+
+    def test_no_file_holds_a_character_code(self) -> None:
+        self.assertEqual(3, len(CHARACTER_CODE.findall("&#39; \\u003c \\xa0 &amp")))
+        for path in checked_files():
+            with self.subTest(name_of(path)):
+                self.assertEqual([], CHARACTER_CODE.findall(read(path)))
+
+    def test_no_page_tells_to_start_an_agent(self) -> None:
+        for path in checked_files():
+            with self.subTest(name_of(path)):
+                self.assertEqual([], AGENT_START.findall(read(path)))
 
     def test_the_plugin_carries_the_license_of_the_repository(self) -> None:
         self.assertEqual(read(ROOT / "LICENSE"), read(PLUGIN / "LICENSE"))

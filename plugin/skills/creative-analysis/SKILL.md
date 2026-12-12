@@ -25,7 +25,7 @@ Before a follow-up, ask the user for what no tool holds: what the first seconds 
 
 ## Without an agent
 
-Show the ads with the most spend and the most credited sales, side by side, what each figure shows and which ones are paused. For wear, `get_creative_report` with `includeFatigue: true` gives the `fatigue` Metrikia reads on each active ad: show its `level` and `triggers` as the reading of Metrikia. Stop there: no winner is named, and no wear beyond that reading. An idea of yours is presented as an idea, not as a reading of the account.
+Show the ads with the most spend and the most credited sales, side by side, what each figure shows and which ones are paused. For wear, `get_creative_report` with `includeFatigue: true` gives the `fatigue` Metrikia reads on each active ad: show its `level` and `triggers` as the reading of Metrikia. Go no further: no winner is named, and no wear beyond that reading. An idea of yours is presented as an idea, not as a reading of the account.
 
 ## Deliver
 

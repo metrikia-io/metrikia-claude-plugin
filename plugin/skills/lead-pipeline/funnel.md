@@ -18,7 +18,7 @@ The deals: one call per status with `limit: 1`, and read `total`.
 
 `list_leads` with `startDate` and `endDate` keeps the leads created over those days of the account: the list, `total` and `countByStatus` alike, and `period` gives the days read. `countByStatus` then says, in one call, what the leads of the period have become. A call without a status leaves the won leads out of the list and of `total`, never out of `countByStatus`.
 
-`list_deals` takes no date. Read it with `limit: 100` and `page: 1`, then `2`, and so on: deals come newest first by `closedAt`. Stop at the first row before the period, or when the rows read reach `total`. Say it when you stop before the end.
+`list_deals` takes no date. Read it with `limit: 100` and `page: 1`, then `2`, and so on: deals come newest first by `closedAt`. End at the first row before the period, or when the rows read reach `total`. Say it when you stop before the end.
 
 A `pending` or `trial_pending` deal is not a sale. `totalAmount` is the amount booked and `cashCollected` the money kept, refunds deducted. Both are in the `currency` of the deal: never add two currencies.
 

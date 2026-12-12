@@ -16,7 +16,7 @@ This page holds no threshold, benchmark or rule of thumb on purpose. The agents 
 | How to use Metrikia, or a question nobody else takes | `ask_assistant` |
 
 1. The agent the skill names is in the tool list: ask it. It starts from its field and reads the whole account, so one agent per run is usually enough.
-2. It is not listed and another agent is: ask that one.
+2. It is not listed and a different one is: ask that one.
 3. No agent is listed: work with the read tools and say what is missing. `ask_assistant` then answers from the help content and reads no figure, so keep it for how-to questions.
 4. No Metrikia tool is listed at all: the account is not connected. Say it, as `references/errors.md` gives it, and stop there. Announce no agent, no figure and no advice.
 

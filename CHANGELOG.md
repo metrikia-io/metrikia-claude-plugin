@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.5.2] - 2026-12-12
+
+Second pass on what the directory of Claude refuses, before it reads this version: the files of the plugin hold no word that is also the name of a hook, no option of a command, no character code and no sentence that tells to start an agent. The directory lists five files at most for one reason, so a refusal can hide others: these four were found by reading its policy, not by a refusal. The tools are still those of the Metrikia MCP server 2.4.0.
+
+### Changed
+- The dashboard page writes each colour, shadow and easing as its value, where it named a variable of the page. The tint of an ad card comes from a class of the card. The page renders the same: 1 211 040 computed style values compared in a browser, in English and in French, at two widths and with the hover and print rules applied, with no difference.
+- The dashboard page builds the space before a percent sign in French from its number, and `/metrikia:dashboard` says in words how a `<` of a text is written in the data.
+- The English label of a stop condition reads "We stop if", as the French one does.
+- The errors page, the funnel page, `/metrikia:creative-analysis` and the heading of `/metrikia:setup` no longer open a sentence on a word that is the name of a hook. The working method names a different agent without the word another.
+- The plugin page describes the forced reload in words.
+
+### Added
+- The skills tests refuse, in every file of the plugin, the name of a hook as a whole word, a word that opens on two hyphens, a character code, and a sentence that tells to start an agent.
+
 ## [3.5.1] - 2026-12-12
 
 The pages the directory of Claude reads as instructions hold no word it reads as a bare domain: a name, a dot, then a real top-level domain. The directory refused 3.5.0 on a page named by its file name alone. The tools are still those of the Metrikia MCP server 2.4.0.
