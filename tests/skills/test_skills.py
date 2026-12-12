@@ -466,6 +466,21 @@ class DirectoryTest(unittest.TestCase):
         self.assertEqual(width, height)
         self.assertTrue(512 <= width <= 2048)
 
+    def test_the_manifest_names_the_icon_of_the_listing(self) -> None:
+        icon = json.loads(read(PLUGIN / ".claude-plugin" / "plugin.json")).get("icon", "")
+        self.assertTrue(icon.startswith("./"), icon)
+        self.assertEqual((PLUGIN / ".claude-plugin" / "icon.png").resolve(), (PLUGIN / icon).resolve())
+
+    def test_the_dashboard_page_wears_the_colours_of_metrikia(self) -> None:
+        page = read(DASHBOARD_PAGE)
+        for colour in ("#0d0f14", "#14161c", "#fd4b03", "#ff8a4c", "#d83f02", "#5fc3cf"):
+            self.assertIn(colour, page)
+        for former in ("#00e599", "#0ff0a6", "Switzer"):
+            self.assertNotIn(former, page)
+
+    def test_the_dashboard_page_draws_the_mark_of_metrikia(self) -> None:
+        self.assertIn("50,6 92,29 50,52 8,29", read(DASHBOARD_PAGE))
+
     def test_its_files_other_than_images_stay_within_the_budget(self) -> None:
         total = sum(path.stat().st_size for path in plugin_files() if path.suffix != ".png")
         self.assertLessEqual(total, DIRECTORY_TEXT_BUDGET)
