@@ -269,12 +269,15 @@ class AgencyTest(unittest.TestCase):
                 self.assertIn("`tenant`", text)
                 self.assertIn("nothing is kept", text)
 
-    def test_a_connection_without_agency_access_gets_the_guide_in_both_languages(self) -> None:
+    def test_a_connection_without_agency_access_is_sent_to_the_agency_mode_guide(self) -> None:
         for path in [PLUGIN / "skills" / name / "SKILL.md" for name in AGENCY_SKILLS] + [PLUGIN / "references" / "errors.md"]:
-            text = read(path)
             with self.subTest(name_of(path)):
-                self.assertIn(GUIDE_EN, text)
-                self.assertIn(GUIDE_FR, text)
+                self.assertIn("the agency mode guide of the Metrikia help center", read(path))
+
+    def test_the_plugin_page_gives_the_agency_mode_guide_in_both_languages(self) -> None:
+        text = read(PLUGIN / "README.md")
+        self.assertIn(GUIDE_EN, text)
+        self.assertIn(GUIDE_FR, text)
 
     def test_an_agency_skill_counts_its_calls_before_it_starts(self) -> None:
         for name in AGENCY_SKILLS:
@@ -403,10 +406,36 @@ class VersionTest(unittest.TestCase):
 DIRECTORY_SUFFIXES = {".md", ".json", ".png"}
 DIRECTORY_TEXT_BUDGET = 500 * 1024
 DASHBOARD_PAGE = PLUGIN / "skills" / "dashboard" / "assets" / "dashboard-page.md"
+PLUGIN_PAGE = PLUGIN / "README.md"
+MANIFESTS = (PLUGIN / ".claude-plugin" / "plugin.json", PLUGIN / ".mcp.json")
+LINK_FIELDS = {"url", "email", "homepage", "repository", "documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl"}
+WEB_ADDRESS = re.compile(r"https?://|\bwww\.|[\w.+-]+@[\w-]+\.\w+|\b(?:claude\.ai|metrikia\.io|github\.com)\b")
+APP_COMMAND = re.compile(r"`/[a-z][a-z-]*`")
+CONNECT_STEPS = re.compile(r"custom connector|Customize|\b[Ii]nstall|\b[Dd]ownload")
+VARIABLE = re.compile(r"\$\{|\$[A-Za-z_]")
 
 
 def plugin_files() -> list[Path]:
     return sorted(path for path in PLUGIN.rglob("*") if path.is_file())
+
+
+def reviewed_pages() -> list[Path]:
+    """The pages the directory reads as instructions: every page of the plugin but the one written for people."""
+    return sorted(path for path in PLUGIN.rglob("*.md") if path != PLUGIN_PAGE)
+
+
+def prose(text: str) -> str:
+    return re.sub(r"`[^`\n]+`", "", text)
+
+
+def string_fields(value: object, key: str = "") -> list[tuple[str, str]]:
+    if isinstance(value, str):
+        return [(key, value)]
+    if isinstance(value, dict):
+        return [found for name, held in value.items() for found in string_fields(held, name)]
+    if isinstance(value, list):
+        return [found for held in value for found in string_fields(held, key)]
+    return []
 
 
 def png_size(path: Path) -> tuple[int, int]:
@@ -456,6 +485,31 @@ class DirectoryTest(unittest.TestCase):
                 continue
             with self.subTest(name_of(page)):
                 self.assertNotRegex(read(page), r"\b(python3?|bash|sh|node) [\w./-]+\.(py|sh|js|mjs)\b")
+
+    def test_only_the_plugin_page_holds_a_web_address(self) -> None:
+        for page in reviewed_pages():
+            with self.subTest(name_of(page)):
+                self.assertNotRegex(read(page), WEB_ADDRESS)
+
+    def test_a_manifest_holds_a_web_address_in_a_link_field_only(self) -> None:
+        for manifest in MANIFESTS:
+            for key, value in string_fields(json.loads(read(manifest))):
+                if key in LINK_FIELDS:
+                    continue
+                with self.subTest(manifest=name_of(manifest), field=key):
+                    self.assertNotRegex(value, WEB_ADDRESS)
+
+    def test_only_the_plugin_page_says_how_to_connect_the_plugin(self) -> None:
+        for page in reviewed_pages():
+            text = read(page)
+            with self.subTest(name_of(page)):
+                self.assertNotRegex(text, APP_COMMAND)
+                self.assertNotRegex(prose(text), CONNECT_STEPS)
+
+    def test_only_the_plugin_page_holds_a_variable(self) -> None:
+        for page in reviewed_pages():
+            with self.subTest(name_of(page)):
+                self.assertNotRegex(read(page), VARIABLE)
 
     def test_the_plugin_carries_the_license_of_the_repository(self) -> None:
         self.assertEqual(read(ROOT / "LICENSE"), read(PLUGIN / "LICENSE"))

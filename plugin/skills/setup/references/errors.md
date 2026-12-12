@@ -4,9 +4,9 @@ Say what happened in plain words, go on with what is left, and end with what is 
 
 | What comes back | What to do |
 |---|---|
-| No Metrikia tool is listed | The account is not connected. Say it, say how to connect it, and stop there: no figure, no advice, no other way to get the data, no agent announced. Claude Code: `/plugin` to enable metrikia, `/reload-plugins`, then `/mcp` to sign in. claude.ai and the Claude app: Customize, Connectors, Add, Add custom connector, `https://mcp.metrikia.io/api/v1/mcp`, then Connect |
-| Sign-in required | The user signs in again: `/mcp` in Claude Code, Customize then Connectors on claude.ai |
-| Sign-in refused | The user checks which Metrikia account the browser is signed in to, and tries once more. Refused again: support@metrikia.io, with the message as it reads |
+| No Metrikia tool is listed | The account is not connected. Say that Metrikia has to be connected and signed in to first, and stop there: no figure, no advice, no other way to get the data, no agent announced |
+| Sign-in required | The user signs in to Metrikia again, then asks again |
+| Sign-in refused | The user checks which Metrikia account the browser is signed in to, and tries once more. Refused again: the user writes to the Metrikia support, with the message as it reads |
 | `Rate limit reached (...). Retry in N seconds.` | Wait that long and retry once. A second refusal: go on with the read tools |
 | Today's budget of the agents is used | Give the time they come back, as the message says it. Go on with the read tools |
 | The owner turned off the AI agents | An owner can turn them back on in Settings, AI features. Go on with the read tools |
@@ -28,7 +28,7 @@ Say it for that client, never leave it out, and go on with the others unless the
 
 | What comes back | What to do |
 |---|---|
-| `Naming a client account is reserved to ...` | This connection opens no client account. Stop, and give the agency mode guide: https://metrikia.io/en/guides/agency-mode-follow-client-accounts, in French https://metrikia.io/guides/mode-agence-suivre-comptes-clients |
+| `Naming a client account is reserved to ...` | This connection opens no client account. Stop, and name the agency mode guide of the Metrikia help center, which says how an agency opens its clients |
 | `This AI no longer has access to the client accounts ...` | Stop reading clients. The user connects the AI again from the agency's account, with the code of their authenticator app: it opens the clients for 7 days |
 | `Turn on two-factor authentication ...` | Stop. The user turns it on in the security settings of their Metrikia account, then connects the AI again |
 | `The account of your agency is no longer active ...` | No client opens. Stop, and say it |

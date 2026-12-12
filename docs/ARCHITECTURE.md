@@ -88,7 +88,7 @@ Every page a skill reads is in its own folder, and the skill names it by its pat
      |-- the agent of the skill is listed  --> ask it one question
      |-- another agent is listed           --> ask that one
      |-- no agent is listed                --> read tools, and say what is missing
-     +-- no Metrikia tool is listed        --> say how to connect the account
+     +-- no Metrikia tool is listed        --> say it and stop, the plugin page says how to connect
 2. Read only what must be shown
 3. Answer on one screen: what is true, what changed, what explains it, what to decide
 4. The user decides, line by line
@@ -117,7 +117,7 @@ The plugin has no hook since 2.5.0. The directory of Claude refuses every hook, 
 | Chat on claude.ai | The same | Skills. The server from the Connectors tab of the plugin |
 | Cursor | `.cursor-plugin/plugin.json` | Same server, same skills and sub-agents |
 
-They read the same files. A sub-agent reads the method through `${CLAUDE_PLUGIN_ROOT}`, which Claude Code fills in.
+They read the same files. A sub-agent opens the skill closest to its work and reads the method that skill points to.
 
 ## Extending
 
@@ -125,5 +125,6 @@ They read the same files. A sub-agent reads the method through `${CLAUDE_PLUGIN_
 - **A skill**: add `plugin/skills/<name>/SKILL.md`, then run `./scripts/sync-references.sh`. Its description says when to use it. Its body points to `references/working-method.md` and `references/errors.md`, and holds one question, the reads it needs, the way to work without an agent and what to deliver. List it in `plugin/README.md` and in the skills guide, then run `python3 -m unittest discover -s tests/skills`: it refuses a tool the server does not list and a skill listed nowhere.
 - **An agency skill**: it finds the clients with `list_clients`, names one in `tenant` on every call, counts its calls against the limits of the server before it starts, and asks an agent of a client only on request, since the client pays for it.
 - **A shared page**: edit it in `plugin/references/`, then run the same script. `--check` refuses a copy that differs.
-- **A sub-agent**: add `plugin/agents/<name>.md`, with a pointer to `${CLAUDE_PLUGIN_ROOT}/references/working-method.md`.
+- **A sub-agent**: add `plugin/agents/<name>.md`. It opens the skill closest to its work to read the working method, and holds no variable.
+- **What the directory of Claude refuses**: a page of `plugin/` other than `plugin/README.md` holds no step to connect or set up the plugin, no command of an app, no web address, no email address and no variable. The manifests hold an address in a link field only. The skills tests refuse the rest.
 - **A tool**: the server lists it and sends its schema, which a skill reads at call time. When the server changes, rebuild `tests/skills/mcp-server-tools.json` from its code, then list the tool in `plugin/README.md` and in the tools reference: the skills tests check that the three agree, tool by tool and argument by argument.

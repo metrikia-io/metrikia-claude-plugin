@@ -9,7 +9,7 @@ One page to decide on: what is true, what to do, what to make next, and where ea
 
 First read `references/working-method.md`, in the folder of this skill. Every Metrikia skill holds the same page: once per session is enough. Answer in the language of the user. Period: the one the user names, otherwise the 7 days that end yesterday, against the 7 days before.
 
-Three rules hold even without that page: every call on a period carries the same first and last day, the figures of an agent stay as written, and the user decides line by line. No Metrikia tool is listed: the account is not connected (`/mcp` in Claude Code, Customize then Connectors on claude.ai), give no figure and no advice of your own. `references/errors.md` has the steps, and what to do when a call is refused or empty. Build no page then.
+Three rules hold even without that page: every call on a period carries the same first and last day, the figures of an agent stay as written, and the user decides line by line. No Metrikia tool is listed: the account is not connected, say it and give no figure and no advice of your own. `references/errors.md` says what to do when a call is refused or empty. Build no page then.
 
 ## Read
 

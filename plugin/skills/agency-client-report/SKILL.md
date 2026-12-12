@@ -9,13 +9,13 @@ The week or the month of one client, written to be sent to that client: what hap
 
 First read `references/working-method.md`, in the folder of this skill. Every Metrikia skill holds the same page: once per session is enough. Answer in the language of the user.
 
-Three rules hold even without that page: every call on a period carries the same first and last day, the figures of an agent stay as written, and the user decides line by line. No Metrikia tool is listed: the account is not connected (`/mcp` in Claude Code, Customize then Connectors on claude.ai), give no figure and no advice of your own. `references/errors.md` has the steps, and what to do when a call is refused or empty.
+Three rules hold even without that page: every call on a period carries the same first and last day, the figures of an agent stay as written, and the user decides line by line. No Metrikia tool is listed: the account is not connected, say it and give no figure and no advice of your own. `references/errors.md` says what to do when a call is refused or empty.
 
 The week: the 7 days that end yesterday, against the 7 days before. The month: the last full month, against the month before. Or the period the user names.
 
 ## The client
 
-1. No `list_clients` in the tool list, or it returns no client: this connection opens no client account. Say it, give the agency mode guide (https://metrikia.io/en/guides/agency-mode-follow-client-accounts, in French https://metrikia.io/guides/mode-agence-suivre-comptes-clients), and stop there.
+1. No `list_clients` in the tool list, or it returns no client: this connection opens no client account. Say it, name the agency mode guide of the Metrikia help center, and stop there.
 2. Find the client with `list_clients`, part of its name in `query`. Two match: ask which one. For each client in turn: the clients it lists, 50 at most, or the ones the user names.
 3. Every call on a client names it in `tenant`, by its slug. One call reads one client and nothing is kept. A figure of one client never goes into the report of another.
 4. A result that opens with "Metrikia team access" comes from the Metrikia team: show that line word for word.

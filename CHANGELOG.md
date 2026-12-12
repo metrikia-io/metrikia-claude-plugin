@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.4.1] - 2026-12-12
+
+The pages the directory of Claude reads as instructions hold no step to connect the plugin, no command of an app, no web address and no variable. The plugin page keeps them. The tools are still those of the Metrikia MCP server 2.4.0.
+
+### Changed
+- Not connected: a skill says that Metrikia has to be connected and signed in to first, and stops there. The steps to connect stay on the plugin page.
+- A connection without agency access is sent to the agency mode guide of the Metrikia help center, by its name. The plugin page keeps its address in both languages.
+- A sign-in refused twice is sent to the Metrikia support, without an address.
+- The two sub-agents open the skill closest to their work to read the working method.
+- The dashboard page takes the namespace of its charts from the browser. It renders the same.
+- `/metrikia:setup` and `/metrikia:trust-check` speak of putting the pixel on a site.
+
 ## [3.4.0] - 2026-12-12
 
 The tools are those of the Metrikia MCP server 2.4.0: the three settings tools take a client of an agency.
