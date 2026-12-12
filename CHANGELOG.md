@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.5.3] - 2026-12-12
+
+The dashboard page holds no dot followed by a real top-level domain. The directory of Claude refused 3.5.2 on that page alone, for a web address. The page read the identifier of a view at the end of a chain of three names, and the skills tests tried only the first two names of a chain. The tools are still those of the Metrikia MCP server 2.4.0.
+
+### Changed
+- The dashboard page reads the identifier of a view through its helper, places its tooltip by property name and builds the text of the decisions in one pass. Fourteen classes of its style sheet whose name is also a top-level domain carry another name.
+- The page renders the same: 844 elements and 1 211 040 computed style values compared per run, in French and in English, at three widths, with and without the hover and focus rules forced. The only difference seen is the frame of the entry animation, which varies between two runs of the same pair. The tooltip positions and the copied decisions are the same before and after.
+
+### Added
+- The skills tests try every name of a chain for a word read as a domain, and refuse a dot followed by a real top-level domain with no name before it, in every page the directory reads as instructions.
+
 ## [3.5.2] - 2026-12-12
 
 Second pass on what the directory of Claude refuses, before it reads this version: the files of the plugin hold no word that is also the name of a hook, no option of a command, no character code and no sentence that tells to start an agent. The directory lists five files at most for one reason, so a refusal can hide others: these four were found by reading its policy, not by a refusal. The tools are still those of the Metrikia MCP server 2.4.0.
