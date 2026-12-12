@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.5.4] - 2026-12-12
+
+The dashboard page holds only words the directory of Claude already let through. The directory refused 3.5.3 on that page alone, this time for an install step: 3.5.3 had renamed a class of the style sheet to `pip`, which is also the name of a package manager. Eleven words of the page had no witness, meaning a page the check read in full and did not list. The tools are still those of the Metrikia MCP server 2.4.0.
+
+### Changed
+- Ten classes of the style sheet of the dashboard page carry a word that a page the directory let through already holds, and the tooltip is placed without a new word.
+- The page renders the same: 844 elements and 1 211 040 computed style values compared per run, in French and in English, at three widths, with and without the hover and focus rules forced, then with a notice and a plan mismatch in the data. The 165 rules of the style sheet keep their declarations and 29 selectors change name. The 58 tooltips sit at the same place. The only difference seen is the frame of the entry animation, which varies between two runs of the same pair.
+
+### Added
+- The skills tests refuse, in the dashboard page, a word that no page the directory let through holds. The list of those words comes from two witnesses: the dashboard page of 3.5.2, refused for a dotted word only, and the 42 pages of 3.5.3 that the check did not list.
+- The skills tests refuse the name of a package manager or of an installer in every file of the plugin but the page written for people.
+
 ## [3.5.3] - 2026-12-12
 
 The dashboard page holds no dot followed by a real top-level domain. The directory of Claude refused 3.5.2 on that page alone, for a web address. The page read the identifier of a view at the end of a chain of three names, and the skills tests tried only the first two names of a chain. The tools are still those of the Metrikia MCP server 2.4.0.
