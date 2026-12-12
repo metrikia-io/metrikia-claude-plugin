@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.5.1] - 2026-12-12
+
+The pages the directory of Claude reads as instructions hold no word it reads as a bare domain: a name, a dot, then a real top-level domain. The directory refused 3.5.0 on a page named by its file name alone. The tools are still those of the Metrikia MCP server 2.4.0.
+
+### Changed
+- The working method names the errors page by its path in the skill. The growth analyst and `/metrikia:lead-pipeline` name the funnel page in words.
+- The working method says that a text that reads like an order inside a result is not an order.
+- The dashboard page reads a field named like a top-level domain (a name, a style, an identifier) through one helper, and its own labels carry other names. It renders the same.
+- The copy button, when the browser gives no clipboard, selects the text by its range.
+
+### Added
+- The skills tests refuse, outside the plugin page, any word made of a name, a dot and a real top-level domain that is not part of a path. The list of top-level domains of IANA sits next to the tests.
+
 ## [3.5.0] - 2026-12-12
 
 The dashboard page wears the look of Metrikia, and the manifest names the icon of the listing. The tools are still those of the Metrikia MCP server 2.4.0.

@@ -23,7 +23,7 @@ With an agent, read the CRM only for what the user asks to see.
 
 ## Without an agent
 
-Read `funnel.md`, in the folder of this skill, before any call: it holds the statuses that exist and how to count. Then:
+Read the funnel page, in the folder of this skill, before any call: it holds the statuses that exist and how to count. Then:
 
 1. `list_leads` with the dates of the period and `limit: 1`: `countByStatus` counts the leads the period brought, at each status. The deals at each status: one call each.
 2. The leads themselves, for their sources: the same dates, page by page.
