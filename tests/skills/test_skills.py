@@ -432,6 +432,17 @@ HOOK_NAME = re.compile(r"(?<![\w-])(?:" + "|".join(HOOK_NAMES) + r")(?![\w-])")
 COMMAND_OPTION = re.compile(r"(?<![\w-])--[A-Za-z]")
 CHARACTER_CODE = re.compile(r"&#\w+;|\\u[0-9A-Fa-f]{4}|\\x[0-9A-Fa-f]{2}")
 AGENT_START = re.compile(r"\b(?:another|a new|a second) (?:AI )?agent\b|\bsub-?agents?\b")
+WORD = re.compile(r"[^\W\d_][^\W_]*")
+LET_THROUGH = {
+    line.strip()
+    for line in Path(__file__).with_name("words-the-directory-let-through.txt").read_text(encoding="utf-8").splitlines()
+    if line.strip() and not line.startswith("#")
+}
+INSTALLERS = (
+    "npm", "npx", "pnpm", "yarn", "pip", "pip3", "pipx", "brew", "apt", "yum", "dnf", "pacman", "conda", "poetry",
+    "cargo", "gem", "bun", "deno", "composer", "nuget", "choco", "winget", "scoop", "curl", "wget", "sudo", "chmod",
+)
+INSTALLER = re.compile(r"(?<![A-Za-z0-9])(?:" + "|".join(INSTALLERS) + r")(?![A-Za-z0-9])", re.IGNORECASE)
 
 
 def plugin_files() -> list[Path]:
@@ -464,6 +475,11 @@ def words_read_as_a_domain(text: str) -> list[str]:
 def domain_endings_after_a_bare_dot(text: str) -> list[str]:
     """A dot then a real top-level domain with no name before it: a style rule, or a property read on a result."""
     return sorted({match.group(0) for match in BARE_DOT_WORD.finditer(text) if match.group(1).lower() in TOP_LEVEL_DOMAINS})
+
+
+def words_the_directory_never_read(text: str) -> list[str]:
+    """The words of a text that no page the directory let through holds: its check matches words, so each is a new risk."""
+    return sorted({word.lower() for word in WORD.findall(text)} - LET_THROUGH)
 
 
 def prose(text: str) -> str:
@@ -575,6 +591,18 @@ class DirectoryTest(unittest.TestCase):
         for page in reviewed_pages():
             with self.subTest(name_of(page)):
                 self.assertEqual([], domain_endings_after_a_bare_dot(read(page)))
+
+    def test_the_dashboard_page_holds_only_words_the_directory_let_through(self) -> None:
+        self.assertEqual(["pip", "topbar"], words_the_directory_never_read(".pip{left:0} .topbar .label, réunit"))
+        self.assertEqual([], words_the_directory_never_read(read(DASHBOARD_PAGE)))
+
+    def test_only_the_plugin_page_names_a_package_manager_or_an_installer(self) -> None:
+        self.assertEqual(["pip", "npm", "Curl"], INSTALLER.findall(".pip{width:8px} then npm or Curl, never a pipeline"))
+        for path in checked_files():
+            if path == PLUGIN_PAGE:
+                continue
+            with self.subTest(name_of(path)):
+                self.assertEqual([], INSTALLER.findall(read(path)))
 
     def test_only_the_plugin_page_holds_a_variable(self) -> None:
         for page in reviewed_pages():
